@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผังเครือญาติไทย เริ่มจากตัวเรา</title>
+<meta name="claude:search" content="ผังเครือญาติไทยแบบโต้ตอบ เริ่มจากตัวเราตรงกลาง แสดงญาติสายตรง สายข้าง ทางการสมรส ครอบครัวเลี้ยงและบุญธรรม พร้อมมิติกฎหมายไทย เช่น ทายาทโดยธรรม 6 ลำดับ และญาติที่ห้ามสมรสกัน คลิกแต่ละคนเพื่อดูคำเรียก เขาเรียกเราว่าอะไร และสถานะทางกฎหมาย คล้ายแผนผังตระกูลหรือ family tree ภาษาไทย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#14231b,#e6eee8);--mute:light-dark(#4d5f55,#a7b8ad);
+--band:light-dark(#1d5640,#123527);--bandInk:#f3f7f4;
+--line:light-dark(#9fb3a7,#4b6356);--soft:light-dark(#eef5f0,#17211c);--rule:light-dark(#d5e2da,#26352d);
+--acc:#e3a21a;--accInk:#1d1400;
+--fd:light-dark(#1d5640,#2e7a5a);--fdInk:#ffffff;
+--fc:light-dark(#d6eadd,#22382c);--fcInk:light-dark(#14231b,#e6eee8);
+--fm:light-dark(#ffffff,#151d19);--fmInk:light-dark(#14231b,#e6eee8);
+--warn:light-dark(#a33a1c,#ff8f6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"Noto Sans Thai",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}h3{font-size:19px}
+p{margin:.4em 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+header{background:var(--band);color:var(--bandInk);padding:30px 0 22px}
+header p{max-width:70ch;opacity:.92;font-size:17px}
+nav.scroll{display:flex;gap:6px;padding:10px 0 2px;white-space:nowrap}
+nav a{color:var(--bandInk);text-decoration:none;border:1px solid #ffffff55;border-radius:99px;padding:6px 13px;font-size:14.5px}
+nav a:hover,nav a:focus-visible{background:#ffffff22}
+@media(min-width:900px){header nav{position:sticky;top:0}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding:18px 0 8px}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 15px;border-radius:99px;border:1.5px solid var(--fd);background:var(--bg);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--fd);color:#fff}
+.chip:focus-visible,.n:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chart{border:1px solid var(--rule);border-radius:14px;background:var(--soft)}
+.chart svg{display:block;width:100%;min-width:740px;height:auto}
+.n{cursor:pointer}.n rect{stroke-width:1.5}
+.n.direct rect{fill:var(--fd);stroke:var(--fd)}.n.direct text{fill:var(--fdInk)}
+.n.coll rect{fill:var(--fc);stroke:var(--line)}.n.coll text{fill:var(--fcInk)}
+.n.marr rect{fill:var(--fm);stroke:var(--fd);stroke-dasharray:5 4}.n.marr text{fill:var(--fmInk)}
+.n.self rect{fill:var(--acc);stroke:var(--acc)}.n.self text{fill:var(--accInk)}
+.n.sel rect{stroke:var(--acc);stroke-width:4;stroke-dasharray:none}
+.n .t{font:700 16px Anuphan,sans-serif}.n .s{font:400 13px Sarabun,sans-serif;opacity:.9}
+.e{stroke:var(--line);stroke-width:2;fill:none}.e.dash{stroke-dasharray:6 5}.cp{stroke:var(--acc);stroke-width:2.5}
+.gl{font:600 13px Sarabun,sans-serif;fill:var(--mute)}
+.dim{opacity:.18}.n,.e{transition:opacity .25s}
+.bd circle{fill:var(--acc)}.bd text{fill:var(--accInk);font:700 13px Anuphan,sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:18px;align-self:start;background:var(--bg)}
+.panel h3{font-size:26px;margin-bottom:4px}
+.panel dl{margin:12px 0 0}.panel dt{font-weight:600;color:var(--mute);font-size:14px;margin-top:10px}.panel dd{margin:2px 0 0}
+.note{font-size:14px;color:var(--mute)}
+section{padding:34px 0;border-top:1px solid var(--rule)}
+section.alt{background:var(--soft)}
+.lead{font-size:17.5px;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:14px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--bg)}
+.card h3{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin-top:12px;background:var(--bg)}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Anuphan,sans-serif;font-size:15px;color:var(--mute)}
+td b{font-family:Anuphan,sans-serif}
+.seg{display:inline-flex;border:1.5px solid var(--fd);border-radius:99px;overflow:hidden;margin-top:6px}
+.seg button{min-height:44px;padding:8px 18px;border:0;background:var(--bg);color:var(--ink);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--fd);color:#fff}
+.ladder{margin-top:14px;display:grid;gap:5px}
+.lr{display:grid;grid-template-columns:3.2em minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center}
+.lr .g{font-family:Anuphan,sans-serif;color:var(--mute);text-align:end}
+.lr .w{font-family:Anuphan,sans-serif;font-weight:700;font-size:18px}
+.lr .bar{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:13.5px;padding:3px 9px;border-radius:99px;background:var(--fc);color:var(--fcInk)}
+.tag.h{background:var(--fd);color:#fff}.tag.b{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.lr.me .w{color:var(--acc)}
+.mx{display:grid;grid-template-columns:7em repeat(2,minmax(0,1fr));gap:6px;margin-top:14px;max-width:640px}
+.mx div{padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--rule);text-align:center}
+.mx .hd{background:none;border:0;font-weight:600;color:var(--mute);font-size:14.5px;padding:6px}
+.mx .big{font-family:Anuphan,sans-serif;font-size:24px;font-weight:700;color:var(--fd)}
+.steps{display:grid;gap:6px;margin-top:14px}
+.st{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;align-items:stretch}
+.st .k{display:grid;place-items:center;border-radius:10px;background:var(--fd);color:#fff;font:700 20px Anuphan,sans-serif}
+.st .v{border:1px solid var(--rule);border-radius:10px;padding:9px 12px;background:var(--bg)}
+.st .v span{color:var(--mute);font-size:14.5px}
+.share{display:grid;gap:8px;margin-top:12px}
+.sh{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.sh .tr{background:var(--rule);border-radius:6px;height:26px;overflow:hidden}
+.sh .fl{height:100%;background:var(--acc);display:flex;align-items:center;padding-inline:8px;font:700 13.5px Anuphan,sans-serif;color:var(--accInk);white-space:nowrap}
+.five{margin:10px 0 0;padding-inline-start:1.3em}.five li{margin:5px 0}
+footer{padding:26px 0 40px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13.5px}.stack td:empty{display:none}.sh{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>ผังเครือญาติไทย เริ่มจากตัวเรา</h1>
+  <p>ญาติแบ่งได้ 6 มิติ: สายเลือดตรง, สายข้าง, ทางการสมรส, ครอบครัวเลี้ยงและบุญธรรม, การนับรุ่น และมิติกฎหมาย คำเรียกเป็นธรรมเนียมภาษา แต่สิทธิทางกฎหมายนับต่างออกไป ญาติที่เรียก "ใกล้" บางคน เช่น พ่อตาแม่ยาย ไม่ได้เป็นทายาทโดยธรรม</p>
+  <nav class="scroll" aria-label="ไปยังหัวข้อ">
+   <a href="#tree">ผังหลัก</a><a href="#marriage">ญาติทางสมรส</a><a href="#side">ลุง ป้า น้า อา</a><a href="#gen">นับรุ่น</a><a href="#step">เลี้ยง · บุญธรรม</a><a href="#law">มิติกฎหมาย</a><a href="#region">คำเรียกตามภาค</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="wrap" id="tree">
+ <div class="hero">
+  <div>
+   <div class="chips" role="group" aria-label="เลือกมิติ">
+    <button class="chip" data-f="all" aria-pressed="true">ทุกคน</button>
+    <button class="chip" data-f="direct" aria-pressed="false">สายเลือดตรง</button>
+    <button class="chip" data-f="coll" aria-pressed="false">สายข้าง</button>
+    <button class="chip" data-f="marr" aria-pressed="false">ทางการสมรส</button>
+    <button class="chip" data-f="heir" aria-pressed="false">ทายาทโดยธรรม</button>
+    <button class="chip" data-f="ban" aria-pressed="false">ห้ามสมรสกัน</button>
+   </div>
+   <figure class="chart scroll" style="margin:0">
+    <svg id="svg" viewBox="0 0 1150 800" role="img" aria-label="ผังเครือญาติ 7 รุ่น จากทวดถึงเหลน โดยมีตัวเราอยู่กลาง ฝั่งพ่ออยู่ซ้าย ฝั่งแม่อยู่ขวา"></svg>
+   </figure>
+   <p class="note">สีเขียวเข้ม = สายเลือดตรง · เขียวอ่อน = สายข้าง · กรอบเส้นประ = ญาติทางการสมรส · เส้นสีทอง = คู่สมรส · แตะแต่ละคนเพื่อดูรายละเอียด (บนมือถือเลื่อนผังซ้าย-ขวาได้)</p>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+ </div>
+</div>
+
+<section id="marriage" class="alt">
+ <div class="wrap">
+  <h2>คำเรียกทางการสมรสขึ้นกับว่าเราเป็นฝ่ายไหน</h2>
+  <p class="lead">ฝั่งคู่สมรสเปลี่ยนคำเรียกตามเพศของเรา ส่วนคนที่แต่งเข้ามาในบ้านเรา (เขย/สะใภ้) เปลี่ยนตามเพศของคนที่แต่งเข้ามา</p>
+  <div class="seg" role="group" aria-label="เราเป็น">
+   <button data-g="m" aria-pressed="true">เราเป็นฝ่ายชาย</button><button data-g="f" aria-pressed="false">เราเป็นฝ่ายหญิง</button>
+  </div>
+  <table class="stack" id="mtab"><thead><tr><th>ความสัมพันธ์</th><th>เราเรียกเขา</th><th>เขาเรียกเรา</th></tr></thead><tbody></tbody></table>
+  <p class="note">หลังกฎหมายสมรสเท่าเทียม (มีผลตั้งแต่ 23 ม.ค. 2568) ป.พ.พ. ใช้คำว่า "คู่สมรส" แทน "สามีภริยา" ในบทที่แก้ไข ส่วนคำเรียกทางสังคมสำหรับคู่เพศเดียวกันยังไม่มีมาตรฐาน มักเรียกตามเพศของบุคคลนั้น เช่น ลูกเขย/ลูกสะใภ้</p>
+ </div>
+</section>
+
+<section id="side">
+ <div class="wrap">
+  <h2>พี่หรือน้องของพ่อแม่ นับตามลำดับเกิด ไม่ใช่ตามอายุเรา</h2>
+  <p class="lead">คำเรียกพี่น้องของพ่อแม่ขึ้นกับ 2 อย่าง คือ อยู่ฝั่งไหน และแก่หรืออ่อนกว่าพ่อแม่เรา ลูกของคนเหล่านั้น (ลูกพี่ลูกน้อง) ก็สืบลำดับตามพ่อแม่ไปด้วย</p>
+  <div class="mx" aria-label="ตารางคำเรียกพี่น้องของพ่อแม่">
+   <div class="hd"></div><div class="hd">ฝั่งพ่อ</div><div class="hd">ฝั่งแม่</div>
+   <div class="hd">แก่กว่า</div><div><span class="big">ลุง · ป้า</span><br>ลูกของเขา = พี่</div><div><span class="big">ลุง · ป้า</span><br>ลูกของเขา = พี่</div>
+   <div class="hd">อ่อนกว่า</div><div><span class="big">อา</span><br>ลูกของเขา = น้อง</div><div><span class="big">น้า</span><br>ลูกของเขา = น้อง</div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h3>ตัวอย่างที่คนสับสน</h3><p>ลูกของลุงอายุน้อยกว่าเรา 5 ปี ตามธรรมเนียมยังเป็น "พี่" ของเรา เพราะลุงเป็นพี่ของพ่อ ในชีวิตจริงหลายบ้านเรียกตามอายุแทน ทั้งสองแบบใช้กันอยู่</p></div>
+   <div class="card"><h3>อา กับ น้า ไม่แยกเพศ</h3><p>อาเป็นได้ทั้งชายและหญิง (อาผู้ชาย อาผู้หญิง) น้าก็เช่นกัน ส่วนลุงกับป้าแยกเพศแต่ใช้ทั้งสองฝั่ง จึงต้องถามต่อว่า "ลุงฝั่งพ่อหรือฝั่งแม่"</p></div>
+   <div class="card"><h3>พี่น้องของปู่ย่าตายาย</h3><p>เรียกตามระดับปู่ย่าตายาย เช่น พี่ชายของปู่ เรียก "ปู่" (บางบ้านเรียก ปู่ใหญ่ หรือเติมชื่อ) ลูกของเขาอยู่รุ่นพ่อแม่เรา จึงเรียก ลุง ป้า น้า อา ตามลำดับเกิด</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="gen" class="alt">
+ <div class="wrap">
+  <h2>ขึ้นไปทวดเทียด ลงมาถึงลืด</h2>
+  <p class="lead">นับรุ่นสายตรงจากตัวเรา ทุกรุ่นในบันไดนี้สมรสกันไม่ได้ แต่สิทธิรับมรดกขึ้นไปได้แค่ปู่ย่าตายาย ส่วนขาลงไปได้ทุกรุ่น</p>
+  <div class="ladder" id="ladder"></div>
+  <p class="note">ทวด บางถิ่นเรียก "ชวด" คำเหนือเทียดขึ้นไปไม่มีคำที่ใช้กันทั่วไป มักเรียกรวมว่า บรรพบุรุษ ส่วน ลื่อ ภาษาพูดเรียก "โหลน"</p>
+ </div>
+</section>
+
+<section id="step">
+ <div class="wrap">
+  <h2>ครอบครัวเลี้ยง บุญธรรม และนอกสมรส: เรียกเหมือนกัน สิทธิไม่เหมือนกัน</h2>
+  <table class="stack"><thead><tr><th>ความสัมพันธ์</th><th>ความหมาย</th><th>สิทธิมรดกตามกฎหมาย</th></tr></thead><tbody id="steptab"></tbody></table>
+ </div>
+</section>
+
+<section id="law" class="alt">
+ <div class="wrap">
+  <h2>มิติกฎหมาย: ใครเป็นทายาท ใครแต่งงานกันไม่ได้</h2>
+  <div class="grid2">
+   <div>
+    <h3>ทายาทโดยธรรม 6 ลำดับ (ป.พ.พ. ม.1629)</h3>
+    <div class="steps" id="heirs"></div>
+    <p class="note">คู่สมรสที่ยังมีชีวิตเป็นทายาทโดยธรรมด้วย แต่อยู่นอกลำดับ (ม.1629 วรรคท้าย, ม.1635)</p>
+   </div>
+   <div>
+    <h3>คู่สมรสได้เท่าไร ขึ้นกับว่าใครรับร่วม (ม.1635)</h3>
+    <div class="share" id="share"></div>
+    <h3 style="margin-top:22px">ม.1629 สรุป 5 ข้อ</h3>
+    <ol class="five">
+     <li><b>หลัก:</b> ทายาทโดยธรรมมี 6 ลำดับ ลำดับก่อนตัดลำดับหลัง (ม.1630 วรรคหนึ่ง)</li>
+     <li><b>ข้อยกเว้น:</b> ลำดับ 1 กับลำดับ 2 รับร่วมกันได้ พ่อแม่ได้ส่วนเท่ากับลูก (ม.1630 วรรคสอง)</li>
+     <li><b>ข้อสังเกต:</b> ในลำดับ 1 คนชั้นใกล้ตัดชั้นไกล (ม.1631) หลานรับได้เมื่อแทนที่ลูกที่ตายก่อนหรือถูกกำจัด (ม.1639)</li>
+     <li><b>เชื่อมโยง:</b> ม.1627 (บุตรนอกกฎหมายที่บิดารับรองแล้ว และบุตรบุญธรรม นับเป็นผู้สืบสันดาน) · ม.1635 (ส่วนของคู่สมรส) · ม.1639 (แทนที่ได้ในลำดับ 1, 3, 4, 6)</li>
+     <li><b>จำ:</b> ลำดับ 2 และ 5 (พ่อแม่ ปู่ย่าตายาย) ไม่มีการรับมรดกแทนที่ ญาติทางการสมรสไม่ใช่ทายาทเลย</li>
+    </ol>
+   </div>
+  </div>
+  <h3 style="margin-top:26px">มาตราอื่นที่ใช้ความเป็นญาติเป็นเงื่อนไข</h3>
+  <table class="stack"><thead><tr><th>มาตรา</th><th>ญาติที่เกี่ยวข้อง</th><th>ผล</th></tr></thead><tbody id="lawtab"></tbody></table>
+  <p class="note">ข้อกฎหมายในหน้านี้สรุปจากตัวบท ป.พ.พ. บรรพ 5–6 และ ป.อ. ตามที่ผู้จัดทำทราบ ก่อนใช้ตอบข้อสอบหรือคดีจริงควรเทียบตัวบทฉบับปัจจุบัน โดยเฉพาะมาตราที่ถูกแก้ถ้อยคำในปี 2567</p>
+ </div>
+</section>
+
+<section id="region">
+ <div class="wrap">
+  <h2>คำเรียกต่างกันตามภาคและเชื้อสาย</h2>
+  <table class="stack"><thead><tr><th>ภาษากลาง</th><th>อีสาน</th><th>เหนือ</th><th>จีน (แต้จิ๋ว)</th></tr></thead><tbody id="regtab"></tbody></table>
+  <p class="note">คำเรียกตามภาคยังต่างกันตามจังหวัดและครอบครัว ตารางนี้เป็นคำที่ได้ยินบ่อย ไม่ใช่คำเดียวที่ถูก</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>แยกข้อมูล 3 ระดับ:</b> คำเรียกญาติเป็นธรรมเนียมภาษา แต่ละบ้านอาจต่างกัน · ลำดับทายาท ส่วนแบ่งคู่สมรส และข้อห้ามสมรสมาจากตัวบท · ข้อความว่า "บิดาที่ไม่ได้รับรองบุตรไม่เป็นทายาทลำดับ 2" เป็นแนวที่สอนกันทั่วไปจากคำพิพากษา ควรค้นฎีกาประกอบก่อนอ้าง</p>
+ </div>
+</footer>
+
+<script>
+{
+const Y={3:50,2:165,1:285,0:405,'-1':525,'-2':640,'-3':755},NW=124,NH=56;
+const H={1:'ทายาทลำดับ 1 ผู้สืบสันดาน',2:'ทายาทลำดับ 2 บิดามารดา',3:'ทายาทลำดับ 3 (ร่วมพ่อแม่เดียวกัน) หรือ 4 (ร่วมแต่พ่อหรือแต่แม่)',5:'ทายาทลำดับ 5 ปู่ ย่า ตา ยาย',6:'ทายาทลำดับ 6 ลุง ป้า น้า อา'};
+const N=[
+{id:'tP',t:'ทวด',s:'พ่อแม่ของปู่/ย่า',x:255,g:3,c:'direct',h:0,b:1,call:'เหลน',p:'พ่อหรือแม่ของปู่ หรือของย่า (ปู่ทวด ย่าทวด)',ln:'ไม่เป็นทายาทโดยธรรม ม.1629 นับขึ้นไปถึงแค่ปู่ย่าตายาย'},
+{id:'tM',t:'ทวด',s:'พ่อแม่ของตา/ยาย',x:935,g:3,c:'direct',h:0,b:1,call:'เหลน',p:'พ่อหรือแม่ของตา หรือของยาย (ตาทวด ยายทวด)',ln:'ไม่เป็นทายาทโดยธรรม ม.1629 นับขึ้นไปถึงแค่ปู่ย่าตายาย'},
+{id:'pu',t:'ปู่',s:'พ่อของพ่อ',x:180,g:2,c:'direct',h:5,b:1,call:'หลาน (หลานปู่)',p:'พ่อของพ่อ'},
+{id:'ya',t:'ย่า',s:'แม่ของพ่อ',x:330,g:2,c:'direct',h:5,b:1,call:'หลาน (หลานย่า)',p:'แม่ของพ่อ'},
+{id:'ta',t:'ตา',s:'พ่อของแม่',x:860,g:2,c:'direct',h:5,b:1,call:'หลาน (หลานตา)',p:'พ่อของแม่'},
+{id:'yai',t:'ยาย',s:'แม่ของแม่',x:1010,g:2,c:'direct',h:5,b:1,call:'หลาน (หลานยาย)',p:'แม่ของแม่'},
+{id:'lpP',t:'ลุง · ป้า',s:'พี่ของพ่อ',x:70,g:1,c:'coll',h:6,b:0,call:'หลาน',p:'พี่ชาย (ลุง) หรือพี่สาว (ป้า) ของพ่อ',bn:'กฎหมายไม่ได้ห้ามไว้ ม.1450 ห้ามเฉพาะสายตรงกับพี่น้อง แต่เป็นข้อห้ามทางสังคมและศีลธรรมชัดเจน'},
+{id:'aa',t:'อา',s:'น้องของพ่อ',x:210,g:1,c:'coll',h:6,b:0,call:'หลาน',p:'น้องชายหรือน้องสาวของพ่อ',bn:'กฎหมายไม่ได้ห้ามไว้ ม.1450 ห้ามเฉพาะสายตรงกับพี่น้อง แต่เป็นข้อห้ามทางสังคมและศีลธรรมชัดเจน'},
+{id:'por',t:'พ่อ',s:'บิดา',x:430,g:1,c:'direct',h:2,b:1,call:'ลูก',p:'บิดา',nt:'จะเป็นทายาทลำดับ 2 ได้ต้องเป็นบิดาชอบด้วยกฎหมาย (จดทะเบียนสมรสกับแม่ จดทะเบียนรับรองบุตร หรือศาลพิพากษา ม.1547)'},
+{id:'mae',t:'แม่',s:'มารดา',x:590,g:1,c:'direct',h:2,b:1,call:'ลูก',p:'มารดา',nt:'แม่เป็นมารดาชอบด้วยกฎหมายของลูกเสมอ ไม่ต้องจดทะเบียน (ม.1546)'},
+{id:'naa',t:'น้า',s:'น้องของแม่',x:920,g:1,c:'coll',h:6,b:0,call:'หลาน',p:'น้องชายหรือน้องสาวของแม่',bn:'กฎหมายไม่ได้ห้ามไว้ ม.1450 ห้ามเฉพาะสายตรงกับพี่น้อง แต่เป็นข้อห้ามทางสังคมและศีลธรรมชัดเจน'},
+{id:'lpM',t:'ลุง · ป้า',s:'พี่ของแม่',x:1065,g:1,c:'coll',h:6,b:0,call:'หลาน',p:'พี่ชาย (ลุง) หรือพี่สาว (ป้า) ของแม่',bn:'กฎหมายไม่ได้ห้ามไว้ ม.1450 ห้ามเฉพาะสายตรงกับพี่น้อง แต่เป็นข้อห้ามทางสังคมและศีลธรรมชัดเจน'},
+{id:'cP1',t:'ลูกพี่ลูกน้อง',s:'ลูกลุงป้า → พี่',x:70,g:0,c:'coll',h:'r',b:0,call:'น้อง',p:'ลูกของลุงหรือป้าฝั่งพ่อ นับเป็น "พี่" ตามลำดับของพ่อแม่',ln:'ไม่เป็นทายาทในนามตนเอง แต่รับมรดกแทนที่ลุง/ป้าที่ตายก่อนได้ (ม.1639)'},
+{id:'cP2',t:'ลูกพี่ลูกน้อง',s:'ลูกอา → น้อง',x:210,g:0,c:'coll',h:'r',b:0,call:'พี่',p:'ลูกของอา นับเป็น "น้อง" แม้อายุมากกว่าเรา',ln:'ไม่เป็นทายาทในนามตนเอง แต่รับมรดกแทนที่อาที่ตายก่อนได้ (ม.1639)'},
+{id:"phi",t:"พี่ชาย·พี่สาว",s:'เกิดก่อนเรา',x:360,g:0,c:'coll',h:3,b:1,call:'น้อง',p:'ลูกของพ่อแม่เดียวกันที่เกิดก่อนเรา หรือร่วมแต่พ่อ/แต่แม่'},
+{id:"nong",t:"น้องชาย·สาว",s:'เกิดหลังเรา',x:490,g:0,c:'coll',h:3,b:1,call:'พี่',p:'ลูกของพ่อแม่เดียวกันที่เกิดหลังเรา หรือร่วมแต่พ่อ/แต่แม่'},
+{id:'self',t:'ตัวเรา',s:'จุดเริ่มนับ',x:620,g:0,c:'self',p:'ทุกคำเรียกในผังนับจากตำแหน่งนี้'},
+{id:'sp',t:'ภรรยา',s:'คู่สมรส',x:770,g:0,c:'marr',h:'s',b:0,call:'สามี',p:'คู่สมรสของเรา',ln:'เป็นทายาทโดยธรรมนอกลำดับ ส่วนที่ได้ขึ้นกับว่ามีทายาทลำดับใดรับร่วม (ม.1635) ต้องเป็นคู่สมรสที่จดทะเบียน',bn:'สมรสซ้อนไม่ได้ (ม.1452)'},
+{id:'cM1',t:'ลูกพี่ลูกน้อง',s:'ลูกน้า → น้อง',x:920,g:0,c:'coll',h:'r',b:0,call:'พี่',p:'ลูกของน้า นับเป็น "น้อง"',ln:'ไม่เป็นทายาทในนามตนเอง แต่รับมรดกแทนที่น้าที่ตายก่อนได้ (ม.1639)'},
+{id:'cM2',t:'ลูกพี่ลูกน้อง',s:'ลูกลุงป้า → พี่',x:1065,g:0,c:'coll',h:'r',b:0,call:'น้อง',p:'ลูกของลุงหรือป้าฝั่งแม่ นับเป็น "พี่"',ln:'ไม่เป็นทายาทในนามตนเอง แต่รับมรดกแทนที่ลุง/ป้าที่ตายก่อนได้ (ม.1639)'},
+{id:'lanS',t:'หลาน',s:'ลูกของพี่น้อง',x:360,g:-1,c:'coll',h:'r',b:0,call:'ลุง ป้า น้า หรืออา (ตามลำดับเกิดและฝั่ง)',p:'ลูกของพี่หรือน้องเรา ถ้าเราเป็นพี่ของพ่อแม่เขา เขาเรียกเรา ลุง/ป้า ถ้าเป็นน้อง เรียก อา (ฝั่งพ่อ) หรือ น้า (ฝั่งแม่)',ln:'ไม่เป็นทายาทในนามตนเอง แต่รับมรดกแทนที่พี่น้องที่ตายก่อนได้ (ม.1639)',bn:'กฎหมายไม่ได้ห้ามไว้ (ไม่ใช่สายตรง) แต่ขัดศีลธรรมชัดเจน'},
+{id:'luk',t:'ลูก',s:'บุตร',x:700,g:-1,c:'direct',h:1,b:1,call:'พ่อ หรือ แม่',p:'บุตรของเรา'},
+{id:'lukK',t:'ลูกเขย · สะใภ้',s:'คู่สมรสของลูก',x:850,g:-1,c:'marr',h:0,b:0,call:'พ่อตา แม่ยาย / พ่อสามี แม่สามี',p:'สามีของลูกสาว (ลูกเขย) หรือภรรยาของลูกชาย (ลูกสะใภ้)',ln:'ไม่เป็นทายาทโดยธรรมของเรา ญาติทางการสมรสไม่อยู่ใน ม.1629'},
+{id:'lanL',t:'หลาน',s:'ลูกของลูก',x:700,g:-2,c:'direct',h:1,b:1,call:'ปู่ ย่า ตา หรือยาย',p:'ลูกของลูกเรา',ln:'ผู้สืบสันดานลำดับ 1 ชั้นถัดไป รับได้เมื่อลูกตายก่อนหรือถูกกำจัด (ม.1631, ม.1639)'},
+{id:'lhen',t:'เหลน',s:'→ ลื่อ ลืบ ลืด',x:700,g:-3,c:'direct',h:1,b:1,call:'ทวด',p:'ลูกของหลาน ถัดลงไปคือ ลื่อ (โหลน) ลืบ ลืด',ln:'ผู้สืบสันดานลำดับ 1 รับแทนที่ได้ต่อลงไปทุกชั้น (ม.1639)'}
+];
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+const F=[
+[['tP'],['pu','ya'],{d:1}],[['tM'],['ta','yai'],{d:1}],
+[['pu','ya'],['lpP','aa','por'],{c:1}],[['ta','yai'],['mae','naa','lpM'],{c:1}],
+[['por','mae'],['phi','nong','self'],{c:1}],
+[['lpP'],['cP1']],[['aa'],['cP2']],[['naa'],['cM1']],[['lpM'],['cM2']],
+[['phi'],['lanS']],[['self','sp'],['luk'],{c:1}],[['luk','lukK'],['lanL'],{c:1}],[['lanL'],['lhen']]
+];
+const ln=(a,b,c,d,k='')=>`<line class="e ${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+let gender='m',filt='all',sel='self';
+const svg=document.getElementById('svg'),panel=document.getElementById('panel');
+function edges(){return F.map(([ps,cs,o={}],i)=>{
+ const P=ps.map(k=>by[k]),C=cs.map(k=>by[k]),py=Y[P[0].g],cy=Y[C[0].g],mid=(py+NH/2+cy-NH/2)/2,k=o.d?'dash':'';let s='',st;
+ if(o.c){const a=P[0].x+NW/2,b=P[1].x-NW/2;s+=ln(a,py-3,b,py-3,'cp')+ln(a,py+3,b,py+3,'cp');const m=(P[0].x+P[1].x)/2;s+=ln(m,py+3,m,mid,k);st=[m]}
+ else{st=P.map(p=>p.x);st.forEach(x=>s+=ln(x,py+NH/2,x,mid,k))}
+ const xs=[...st,...C.map(c=>c.x)];s+=ln(Math.min(...xs),mid,Math.max(...xs),mid,k);
+ C.forEach(c=>s+=ln(c.x,mid,c.x,cy-NH/2,k));
+ return `<g class="eg" data-n="${[...ps,...cs].join(' ')}">${s}</g>`}).join('')}
+function lab(n){if(n.id==='sp')return gender==='m'?'ภรรยา':'สามี';return n.t}
+function badge(n){if(filt!=='heir'||!n.h)return'';const t=n.h==='s'?'คู่':n.h==='r'?'แทน':n.h;const w=t.length>1?34:24;return `<g class="bd"><rect x="${n.x+NW/2-w+6}" y="${Y[n.g]-NH/2-10}" width="${w}" height="22" rx="11" fill="var(--acc)"/><text x="${n.x+NW/2-w/2+6}" y="${Y[n.g]-NH/2+5}" text-anchor="middle">${t}</text></g>`}
+function hit(n){if(filt==='all')return 1;if(n.c==='self')return 1;if(filt==='heir')return !!n.h;if(filt==='ban')return !!n.b;return n.c===filt}
+function draw(){
+ const gl=[[3,'รุ่นทวด'],[2,'รุ่นปู่ย่าตายาย'],[1,'รุ่นพ่อแม่'],[0,'รุ่นเรา'],[-1,'รุ่นลูก'],[-2,'รุ่นหลาน'],[-3,'รุ่นเหลน']];
+ let s=gl.map(([g,t])=>`<text class="gl" x="1145" y="${Y[g]-NH/2-6}" text-anchor="end">${t}</text>`).join('');
+ s+=edges();
+ s+=N.map(n=>{const y=Y[n.g];return `<g class="n ${n.c}${n.id===sel?' sel':''}${hit(n)?'':' dim'}" data-id="${n.id}" tabindex="0" role="button" aria-label="${lab(n)} ${n.s}"><rect x="${n.x-NW/2}" y="${y-NH/2}" width="${NW}" height="${NH}" rx="11"/><text class="t" x="${n.x}" y="${y-3}" text-anchor="middle">${lab(n)}</text><text class="s" x="${n.x}" y="${y+17}" text-anchor="middle">${n.s}</text>${badge(n)}</g>`}).join('');
+ svg.innerHTML=s;
+ svg.querySelectorAll('.eg').forEach(g=>{const ids=g.dataset.n.split(' ');const on=filt==='all'||ids.every(k=>hit(by[k]));g.classList.toggle('dim',!on)});
+ show();
+}
+function heirText(n){if(n.ln)return n.ln;if(typeof n.h==='number')return H[n.h];return 'ไม่เป็นทายาทโดยธรรม'}
+function banText(n){if(n.bn)return n.bn;if(n.b)return n.c==='direct'?'สมรสกันไม่ได้ ญาติสืบสายโลหิตโดยตรงขึ้นไปหรือลงมา (ม.1450) การสมรสที่ฝ่าฝืนเป็นโมฆะ (ม.1495)':'สมรสกันไม่ได้ พี่น้องร่วมพ่อแม่ หรือร่วมแต่พ่อหรือแต่แม่ (ม.1450) การสมรสที่ฝ่าฝืนเป็นโมฆะ (ม.1495)';return 'กฎหมายไม่ได้ห้ามสมรส'}
+function show(){
+ const n=by[sel];
+ if(n.id==='self'){panel.innerHTML=`<h3>ตัวเรา</h3><p>จุดเริ่มนับของทุกคำเรียกในผัง แตะคนอื่นในผังเพื่อดูว่าเขาคือใคร เขาเรียกเราว่าอะไร และมีสิทธิอะไรตามกฎหมาย</p><dl><dt>วิธีอ่านผัง</dt><dd>ซ้ายคือฝั่งพ่อ ขวาคือฝั่งแม่ คู่สมรสอยู่ติดขวาของเรา ขึ้นบนคือรุ่นก่อน ลงล่างคือรุ่นหลัง</dd><dt>ปุ่มด้านบน</dt><dd>เลือก "ทายาทโดยธรรม" เพื่อดูเลขลำดับ หรือ "ห้ามสมรสกัน" เพื่อดูว่าใครอยู่ใน ม.1450</dd></dl>`;return}
+ const call=n.id==='sp'?(gender==='m'?'สามี':'ภรรยา'):n.call;
+ panel.innerHTML=`<h3>${lab(n)}</h3><p>${n.p}</p><dl><dt>เขาเรียกเราว่า</dt><dd>${call}</dd><dt>สิทธิรับมรดกของเรา</dt><dd>${heirText(n)}</dd><dt>สมรสกับเรา</dt><dd>${banText(n)}</dd>${n.nt?`<dt>ข้อสังเกต</dt><dd>${n.nt}</dd>`:''}</dl>`;
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.n');if(g){sel=g.dataset.id;draw();svg.querySelector(`[data-id="${sel}"]`)?.focus()}});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.n')){e.preventDefault();sel=e.target.closest('.n').dataset.id;draw();svg.querySelector(`[data-id="${sel}"]`)?.focus()}});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+
+const M=[
+['คู่สมรสของเรา',['ภรรยา (เมีย)','สามี'],['สามี (ผัว)','ภรรยา']],
+['พ่อของคู่สมรส',['พ่อตา','ลูกเขย'],['พ่อสามี (พ่อผัว)','ลูกสะใภ้']],
+['แม่ของคู่สมรส',['แม่ยาย','ลูกเขย'],['แม่สามี (แม่ผัว)','ลูกสะใภ้']],
+['พี่ของคู่สมรส',['พี่ภรรยา (พี่เมีย)','น้องเขย'],['พี่สามี','น้องสะใภ้']],
+['น้องของคู่สมรส',['น้องภรรยา (น้องเมีย)','พี่เขย'],['น้องสามี','พี่สะใภ้']],
+['ปู่ย่าตายาย ลุงป้าน้าอาของคู่สมรส',['เรียกตามคู่สมรส','หลานเขย'],['เรียกตามคู่สมรส','หลานสะใภ้']],
+['คนที่แต่งงานกับพี่น้องของคู่สมรสเหมือนเรา',['คู่เขย (ชายที่แต่งกับพี่น้องผู้หญิงบ้านเดียวกัน)','คู่เขย'],['คู่สะใภ้ (หญิงที่แต่งกับพี่น้องผู้ชายบ้านเดียวกัน)','คู่สะใภ้']],
+['พ่อแม่ของคู่สมรส ↔ พ่อแม่ของเรา',['คู่ดอง ("ทองแผ่นเดียวกัน")','คู่ดอง'],['คู่ดอง ("ทองแผ่นเดียวกัน")','คู่ดอง']],
+['สามีของพี่สาว / น้องสาวเรา',['พี่เขย / น้องเขย','น้อง / พี่ (ตามคู่สมรสเขา)'],['พี่เขย / น้องเขย','น้อง / พี่ (ตามคู่สมรสเขา)']],
+['ภรรยาของพี่ชาย / น้องชายเรา',['พี่สะใภ้ / น้องสะใภ้','น้อง / พี่ (ตามคู่สมรสเขา)'],['พี่สะใภ้ / น้องสะใภ้','น้อง / พี่ (ตามคู่สมรสเขา)']],
+['คู่สมรสของลูก',['ลูกเขย / ลูกสะใภ้','พ่อตา / พ่อสามี'],['ลูกเขย / ลูกสะใภ้','แม่ยาย / แม่สามี']],
+['คู่สมรสของหลาน',['หลานเขย / หลานสะใภ้','ตามหลาน (ปู่ ตา ลุง อา น้า)'],['หลานเขย / หลานสะใภ้','ตามหลาน (ย่า ยาย ป้า อา น้า)']],
+['สามีของป้า น้า อาหญิง',['ลุงเขย · น้าเขย · อาเขย','หลาน'],['ลุงเขย · น้าเขย · อาเขย','หลาน']],
+['ภรรยาของลุง น้าชาย อาชาย',['ป้าสะใภ้ · น้าสะใภ้ · อาสะใภ้','หลาน'],['ป้าสะใภ้ · น้าสะใภ้ · อาสะใภ้','หลาน']]
+];
+const mt=document.querySelector('#mtab tbody');
+function drawM(){mt.innerHTML=M.map(r=>{const v=gender==='m'?r[1]:r[2];return `<tr><td>${r[0]}</td><td><b>${v[0]}</b></td><td>${v[1]}</td></tr>`}).join('')}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{gender=b.dataset.g;document.querySelectorAll('.seg button').forEach(c=>c.setAttribute('aria-pressed',c===b));drawM();draw()}));
+
+const L=[['+4','เทียด','พ่อแม่ของทวด',0],['+3','ทวด','พ่อแม่ของปู่ย่าตายาย',0],['+2','ปู่ ย่า ตา ยาย','',5],['+1','พ่อ แม่','',2],['0','ตัวเรา','',-1],['−1','ลูก','',1],['−2','หลาน','ลูกของลูก',1],['−3','เหลน','ลูกของหลาน',1],['−4','ลื่อ','ลูกของเหลน (โหลน)',1],['−5','ลืบ','ลูกของลื่อ',1],['−6','ลืด','ลูกของลืบ',1]];
+document.getElementById('ladder').innerHTML=L.map(([g,w,d,h])=>h<0?`<div class="lr me"><span class="g">${g}</span><span class="w">${w}</span><span class="bar"><span class="tag">จุดเริ่มนับ</span></span></div>`:`<div class="lr"><span class="g">${g}</span><span class="w">${w}</span><span class="bar">${d?`<span class="tag">${d}</span>`:''}${h?`<span class="tag h">ทายาทลำดับ ${h}</span>`:'<span class="tag">ไม่เป็นทายาท</span>'}<span class="tag b">ห้ามสมรส ม.1450</span></span></div>`).join('');
+
+const S=[
+['พ่อเลี้ยง · แม่เลี้ยง','คู่สมรสใหม่ของพ่อหรือแม่ ไม่ใช่สายเลือด','ไม่มีสิทธิรับมรดกกันเลย ทั้งสองทาง เว้นแต่จดทะเบียนรับบุตรบุญธรรม หรือทำพินัยกรรม'],
+['ลูกเลี้ยง · ลูกติด','ลูกของคู่สมรสจากความสัมพันธ์ก่อน','ไม่เป็นทายาทของเรา เว้นแต่รับเป็นบุตรบุญธรรม หรือทำพินัยกรรมให้'],
+['บุตรบุญธรรม','รับมาโดยจดทะเบียนตามกฎหมาย','เป็นผู้สืบสันดาน (ลำดับ 1) ของผู้รับ (ม.1627) และยังเป็นทายาทของพ่อแม่เดิม (ม.1598/28) แต่ผู้รับไม่มีสิทธิรับมรดกของบุตรบุญธรรม (ม.1598/29) และสมรสกันไม่ได้ (ม.1451)'],
+['พ่อแม่บุญธรรม','ผู้รับบุตรบุญธรรม','รับมรดกของบุตรบุญธรรมไม่ได้ (ม.1598/29) ต่างจากพ่อแม่ที่ให้กำเนิด'],
+['พี่น้องต่างพ่อ หรือต่างแม่','ร่วมพ่อหรือร่วมแม่คนเดียวกัน','ทายาทลำดับ 4 ถอยหลังพี่น้องร่วมพ่อแม่เดียวกัน (ลำดับ 3) และสมรสกันไม่ได้ (ม.1450)'],
+['ลูกนอกสมรส','พ่อแม่ไม่ได้จดทะเบียนสมรส','เป็นผู้สืบสันดานของแม่เสมอ (ม.1546) เป็นผู้สืบสันดานของพ่อเมื่อพ่อรับรองแล้ว (ม.1627) แต่พ่อจะเป็นทายาทลำดับ 2 ของลูกได้ต้องเป็นบิดาชอบด้วยกฎหมาย (ม.1547)'],
+['พ่อแม่อุปถัมภ์ · พ่อแม่ทูนหัว','ผู้เลี้ยงดูหรือผู้รับเป็นลูกทางพิธี โดยไม่จดทะเบียน','ไม่มีสิทธิทางกฎหมายครอบครัวหรือมรดก ต้องอาศัยพินัยกรรม'],
+['ญาติทางสังคม','คนนอกที่เราเรียก พี่ ป้า ลุง น้า เพื่อแสดงความนับถือ','ไม่มีผลทางกฎหมายใดๆ']
+];
+document.getElementById('steptab').innerHTML=S.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const HR=[['1','ผู้สืบสันดาน','ลูก หลาน เหลน ลงไปทุกชั้น · ร่วมกับลำดับ 2 ได้'],['2','บิดามารดา','พ่อแม่ (บิดาต้องชอบด้วยกฎหมาย) · ไม่มีการแทนที่'],['3','พี่น้องร่วมบิดามารดาเดียวกัน','รับแทนที่ได้ (หลานลูกพี่น้อง)'],['4','พี่น้องร่วมบิดาหรือร่วมมารดา','พี่น้องต่างพ่อหรือต่างแม่ · แทนที่ได้'],['5','ปู่ ย่า ตา ยาย','ไม่มีการแทนที่ · ทวดไม่นับ'],['6','ลุง ป้า น้า อา','ลูกพี่ลูกน้องรับแทนที่ได้']];
+document.getElementById('heirs').innerHTML=HR.map(r=>`<div class="st"><div class="k">${r[0]}</div><div class="v"><b>${r[1]}</b><br><span>${r[2]}</span></div></div>`).join('');
+const SH=[['มีลำดับ 1 (ลูก)','เท่ากับลูก 1 คน',null],['ไม่มีลำดับ 1 แต่มีลำดับ 2 หรือ 3','ครึ่งหนึ่ง',50],['มีเฉพาะลำดับ 4, 5 หรือ 6','สองในสาม',66.7],['ไม่มีทายาทลำดับใดเลย','ทั้งหมด',100]];
+document.getElementById('share').innerHTML=SH.map(r=>`<div class="sh"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${r[2]??34}%">${r[1]}</div></div></div>`).join('')+'<p class="note">กรณีมีลูก 2 คน คู่สมรสได้ 1 ใน 3 ของกองมรดก (แบ่งเท่าลูก) ทั้งนี้นับหลังแยกสินสมรสออกครึ่งหนึ่งแล้ว</p>';
+const LT=[
+['ป.พ.พ. ม.1450','ญาติสืบสายโลหิตโดยตรงขึ้นไปหรือลงมา · พี่น้องร่วมพ่อแม่หรือร่วมแต่พ่อหรือแม่','สมรสกันไม่ได้ ถ้าฝ่าฝืนเป็นโมฆะ (ม.1495) · นับความเป็นญาติตามสายโลหิต ไม่ว่าชอบด้วยกฎหมายหรือไม่'],
+['ป.พ.พ. ม.1451','ผู้รับบุตรบุญธรรม กับบุตรบุญธรรม','สมรสกันไม่ได้ ถ้าฝ่าฝืน การรับบุตรบุญธรรมสิ้นสุด (ม.1598/32)'],
+['ป.พ.พ. ม.1562','บุพการี (พ่อแม่ ปู่ย่าตายาย ขึ้นไป)','ฟ้องบุพการีเป็นคดีแพ่งหรืออาญาไม่ได้ (คดีอุทลุม) แต่ให้อัยการยกคดีขึ้นว่ากล่าวแทนได้'],
+['ป.พ.พ. ม.1563','บิดามารดา','บุตรมีหน้าที่อุปการะเลี้ยงดูบิดามารดา'],
+['ป.อ. ม.71 วรรคหนึ่ง','คู่สมรส','ความผิดบางฐาน (เช่น ลักทรัพย์ ฉ้อโกง ยักยอก) ที่กระทำต่อกัน ผู้กระทำไม่ต้องรับโทษ'],
+['ป.อ. ม.71 วรรคสอง','บุพการี ผู้สืบสันดาน พี่น้องร่วมพ่อแม่เดียวกัน','ความผิดฐานเดียวกันเป็นความผิดอันยอมความได้ และศาลลงโทษน้อยกว่าที่กฎหมายกำหนดได้']
+];
+document.getElementById('lawtab').innerHTML=LT.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const R=[['ปู่ ย่า / ตา ยาย','พ่อใหญ่ · แม่ใหญ่','ป้ออุ๊ย · แม่อุ๊ย','อากง · อาม่า (ปู่ย่า)'],['พ่อ · แม่','พ่อ · แม่','ป้อ · แม่','ป๊า · ม้า / เตี่ย · แม่'],['ลุง · ป้า','ลุง · ป้า','ลุง · ป้า','อาแปะ (ลุง) · อาอึ้ม (ป้า)'],['อา · น้า','อาว (อาชาย) · อา · น้า','อา · น้า','อาเจ็ก (อาชาย) · อากู๋ (อาหญิง)'],['พี่ชาย · พี่สาว','อ้าย · เอื้อย','อ้าย · ปี้','เฮีย · เจ๊ (อาเจ้)']];
+document.getElementById('regtab').innerHTML=R.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:`<b>${c}</b>`}</td>`).join('')}</tr>`).join('');
+
+drawM();draw();
+}
+</script>
+</body>
+</html>
