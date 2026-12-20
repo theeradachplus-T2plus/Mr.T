@@ -91,17 +91,53 @@ svg#ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-ind
  .dock{height:33vh;flex:none}
  .stage.scroll{overflow-y:auto}
 }
-/* phone / small: lanes swipe sideways, panel is a bottom sheet */
+/* phone / small window: lanes stack top-to-bottom, panel slides in */
 @media(max-width:899.98px),(max-height:619.98px){
- .stage{overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
- .lane{scroll-snap-align:start}
- .dock{position:fixed;inset-inline:0;bottom:0;height:74vh;z-index:10;transform:translateY(105%);transition:transform .3s;box-shadow:0 -10px 30px #0006;border-radius:16px 16px 0 0;overflow:hidden}
+ .brand p{display:none}
+ .stage{overflow:visible;padding:10px 10px 24px}
+ .lanes{flex-direction:column;align-items:stretch;width:auto;gap:12px;transform:none!important}
+ .lane{scroll-margin-top:64px}
+ .jump{display:flex}
+ .lane{width:auto}
+ .lh{grid-template-columns:28px minmax(0,1fr)}
+ .lh b{font-size:16px}
+ .ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px}
+ .m{padding:7px 9px}
+ .m b{font-size:16px}.m span{font-size:13.5px}
+ .m.sel{transform:none}
+ #ov{display:none}
+ .dock{position:fixed;inset-inline:0;bottom:0;height:80vh;height:80dvh;z-index:10;transform:translateY(105%);transition:transform .3s;box-shadow:0 -10px 30px #0006;border-radius:16px 16px 0 0;overflow:hidden}
  .dock.open{transform:none}
  .dh .x{display:block}
+ .dh h2{font-size:21px}
  .db{grid-template-columns:minmax(0,1fr);overflow:auto}
  .law,.exp{overflow:visible}
  .law{border-inline-end:0;border-bottom:1px solid var(--rule)}
 }
+/* phone turned sideways: panel on the right, map stays visible on the left */
+@media (max-height:619.98px) and (orientation:landscape){
+ .top .tb{padding:6px 12px}
+ .brand svg{width:34px;height:34px}
+ .brand h1{font-size:18px}
+ .top input,.top select,.rst{min-height:38px}
+ .dock{inset-inline:auto 0;top:0;bottom:0;width:min(58vw,600px);height:auto;transform:translateX(105%);border-radius:16px 0 0 16px;box-shadow:-10px 0 30px #0006}
+ .dock.open{transform:none}
+ .dh{padding:8px 12px}.dh .gi{display:none}
+ body:has(.dock.open) .app,body:has(.dock.open) .top{margin-inline-end:min(58vw,600px)}
+ .ch{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+@media(min-width:900px) and (min-height:620px){.jump{display:none!important}}
+.jump{position:sticky;top:0;z-index:5;gap:6px;overflow-x:auto;padding:8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);scrollbar-width:none}
+.jump a{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 11px;border-radius:99px;background:var(--f);color:#fff;text-decoration:none;font:700 14px Anuphan,sans-serif;white-space:nowrap}
+/* search results */
+.sw{position:relative}
+.res{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:30;width:min(92vw,380px);max-height:min(60vh,420px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:0 12px 32px #0007;padding:6px;display:none}
+.res.on{display:block}
+.res button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;width:100%;padding:8px 10px;border-radius:9px;border-inline-start:4px solid var(--f)}
+.res button:hover,.res button:focus-visible,.res button.act{background:color-mix(in srgb,var(--f) 18%,transparent)}
+.res b{color:var(--c);font-family:Anuphan,sans-serif}
+.res small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.res .none{padding:10px;color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
@@ -112,13 +148,14 @@ svg#ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-ind
    <div><h1>แผนผังมาตรา กฎหมายมรดก (LAW3109)</h1><p>ป.พ.พ. บรรพ 6 · อ่านซ้ายไปขวาตามลำดับเรื่อง · กดมาตราเพื่อดูตัวบทและคำอธิบาย</p></div>
   </div>
   <div class="ctl">
-   <input id="q" type="search" placeholder="ค้นเลขมาตราหรือคำในตัวบท" autocomplete="off" aria-label="ค้นหา">
+   <div class="sw"><input id="q" type="search" enterkeyhint="go" placeholder="ค้นเลขมาตราหรือคำในตัวบท" autocomplete="off" aria-label="ค้นหา" aria-controls="res"><div class="res" id="res" role="listbox" aria-label="ผลการค้นหา"></div></div>
    <select id="sc" aria-label="เส้นทางตามโจทย์"><option value="">เส้นทางตามโจทย์…</option></select>
    <button class="rst" id="rst">ล้าง</button>
   </div>
  </div>
 </header>
 <main class="app">
+ <nav class="jump" id="jump" aria-label="ไปยังหมวด"></nav>
  <div class="stage" id="stage"><div class="lanes" id="lanes"><svg id="ov" aria-hidden="true"></svg></div></div>
  <section class="dock" id="dock" aria-live="polite"></section>
 </main>
@@ -260,8 +297,28 @@ const id=n=>'m'+n.replace('/','-'),by=Object.fromEntries(D.map(d=>[d[0],d])),gi=
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=document.getElementById('stage'),lanes=document.getElementById('lanes'),ov=document.getElementById('ov'),dock=document.getElementById('dock'),q=document.getElementById('q'),scSel=document.getElementById('sc');
 lanes.insertAdjacentHTML('beforeend',G.map(([k,t,l],i)=>`<div class="lane${k==='x'?' ref':''}" style="${cv(k)}"><div class="lh"><span class="n">${k==='x'?ico('x',16):i+1}</span><span><b>${t}</b><small>${l}</small></span></div><div class="ch">${D.filter(d=>d[1]===k).map(d=>`<button class="m" style="${cv(k)}" id="${id(d[0])}" data-n="${d[0]}" title="ม.${d[0]} ${d[2]}"><b>ม.${d[0]}</b><span>${d[2]}</span></button>`).join('')}</div></div>`).join(''));
+document.getElementById('jump').innerHTML=G.map(([k,t],i)=>`<a href="#" data-lane="${i}" style="--f:${fill(k)}">${k==='x'?'นอกบรรพ 6':(i+1)+' '+t.split(' · ')[0]}</a>`).join('');
+document.getElementById('jump').addEventListener('click',e=>{const a=e.target.closest('[data-lane]');if(!a)return;e.preventDefault();document.querySelectorAll('.lane')[+a.dataset.lane].scrollIntoView({block:'start',behavior:'smooth'})});
 scSel.insertAdjacentHTML('beforeend',SC.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join(''));
 let sel=null,scn=null;
+const TH='๐๑๒๓๔๕๖๗๘๙';
+const nz=s=>String(s).replace(/[๐-๙]/g,c=>TH.indexOf(c)).toLowerCase();
+const qn=s=>nz(s).replace(/^\s*(มาตรา|ม\.?)\s*/,'').trim();
+const TN=Object.fromEntries(D.map(d=>[d[0],nz((T[d[0]]||'')+' '+d.slice(2).join(' '))]));
+function find(raw){const k=qn(raw);if(!k)return [];
+ const out=[];D.forEach(d=>{const n=d[0];let s=0;
+  if(n===k)s=4;else if(n.startsWith(k))s=3;else if(nz(d[2]).includes(k))s=2;else if(TN[n].includes(k))s=1;
+  if(s)out.push([s,n])});
+ return out.sort((a,b)=>b[0]-a[0]||parseFloat(a[1])-parseFloat(b[1])).map(x=>x[1])}
+const res=document.getElementById('res');let hits=[],act=-1;
+function snip(n,k){const txt=nz(T[n]||'');const i=txt.indexOf(k);if(i<0||!k)return '';const raw=T[n];return '…'+esc(raw.slice(Math.max(0,i-18),i+k.length+30)).replace(/\n/g,' ')+'…'}
+function showRes(){const k=qn(q.value);hits=find(q.value);act=-1;
+ if(!k){res.classList.remove('on');res.innerHTML='';return}
+ res.innerHTML=hits.length?hits.slice(0,12).map(n=>`<button role="option" data-go="${n}" style="${cv(by[n][1])}"><b>ม.${n}</b><span>${esc(by[n][2])}${/^\d/.test(k)?'':`<small>${snip(n,k)}</small>`}</span></button>`).join(''):'<div class="none">ไม่พบมาตราที่ตรงกับคำค้น</div>';
+ res.classList.add('on')}
+function go(n){q.value='';res.classList.remove('on');pick(n);reveal(n)}
+function reveal(n){const el=document.getElementById(id(n));if(!el)return;
+ if(!desk()||stage.classList.contains('scroll'))el.scrollIntoView({block:'center',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true})}
 const links=n=>E.filter(e=>e[0]===n||e[1]===n).map(e=>({to:e[0]===n?e[1]:e[0],why:e[2]}));
 const desk=()=>matchMedia('(min-width:900px) and (min-height:620px)').matches;
 function fit(){
@@ -282,6 +339,7 @@ function path(a,b){
  return {d:`M${x1},${y1} C${c1},${y1} ${c2},${y2} ${x2},${y2}`,x1,y1,x2,y2};
 }
 function lines(){
+ if(!desk()){ov.innerHTML='';return}
  ov.setAttribute('width',lanes.offsetWidth);ov.setAttribute('height',lanes.offsetHeight);
  const pairs=[];
  if(scn!==null){const p=SC[scn][1];for(let i=1;i<p.length;i++)pairs.push([p[i-1],p[i]])}
@@ -302,7 +360,7 @@ function mark(){
   b.querySelector('.no')?.remove();
   if(pth&&pth.includes(n))b.insertAdjacentHTML('beforeend',`<span class="no">${pth.indexOf(n)+1}</span>`);
   let off=false;
-  if(term)off=!(n.includes(term)||d.slice(2).join(' ').toLowerCase().includes(term)||(T[n]||'').includes(term));
+  if(term)off=!hits.includes(n);
   else if(pth)off=!pth.includes(n);
   else if(sel)off=!(n===sel||lk.has(n));
   b.classList.toggle('off',off)});
@@ -326,16 +384,23 @@ function show(){
 }
 function openDock(){dock.classList.add('open')}
 function pick(n){sel=n;scn=null;scSel.value='';try{history.replaceState(null,'','#'+id(n))}catch(e){}show();mark();openDock()}
-function clear(){sel=null;scn=null;scSel.value='';q.value='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show();mark()}
+function clear(){sel=null;scn=null;scSel.value='';q.value='';res.classList.remove('on');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show();mark()}
 lanes.addEventListener('click',e=>{const b=e.target.closest('.m');if(!b)return;if(b.dataset.n===sel&&scn===null)clear();else pick(b.dataset.n)});
-dock.addEventListener('click',e=>{if(e.target.closest('.x')){dock.classList.remove('open');return}const b=e.target.closest('[data-go]');if(b){pick(b.dataset.go);const el=document.getElementById(id(b.dataset.go));if(!desk())el.scrollIntoView({inline:'center',block:'nearest'})}});
+dock.addEventListener('click',e=>{if(e.target.closest('.x')){dock.classList.remove('open');return}const b=e.target.closest('[data-go]');if(b){pick(b.dataset.go);if(desk())reveal(b.dataset.go)}});
 dock.addEventListener('pointerover',e=>{const b=e.target.closest('.lk-list [data-go]');ov.classList.toggle('focus',!!b);ov.querySelectorAll('g').forEach(g=>g.classList.toggle('hot',!!b&&g.dataset.to===b.dataset.go))});
 dock.addEventListener('focusin',e=>{const b=e.target.closest('.lk-list [data-go]');ov.classList.toggle('focus',!!b);ov.querySelectorAll('g').forEach(g=>g.classList.toggle('hot',!!b&&g.dataset.to===b.dataset.go))});
 dock.addEventListener('pointerleave',()=>ov.classList.remove('focus'));
 scSel.addEventListener('change',()=>{scn=scSel.value===''?null:+scSel.value;sel=null;show();mark();if(scn!==null)openDock()});
 document.getElementById('rst').addEventListener('click',clear);
-q.addEventListener('input',mark);
-addEventListener('keydown',e=>{if(e.key==='Escape')clear()});
+q.addEventListener('input',()=>{showRes();mark()});
+q.addEventListener('focus',()=>{if(q.value.trim())showRes()});
+q.addEventListener('keydown',e=>{const bs=[...res.querySelectorAll('button')];
+ if(e.key==='Enter'){e.preventDefault();const n=act>=0?bs[act]?.dataset.go:hits[0];if(n)go(n)}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!bs.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('act',i===act));bs[act].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Escape'){res.classList.remove('on')}});
+res.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sw'))res.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target!==q)clear()});
 function fromHash(){const h=location.hash.slice(1),d=D.find(x=>id(x[0])===h);if(d)pick(d[0]);else{show();mark()}}
 addEventListener('hashchange',fromHash);
 mq.addEventListener('change',lines);new MutationObserver(lines).observe(root,{attributes:true,attributeFilter:['data-theme']});
