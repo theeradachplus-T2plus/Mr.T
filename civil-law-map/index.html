@@ -113,6 +113,12 @@ svg#ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-ind
 .tl .tg{display:inline-block;margin:3px 0 2px;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;background:var(--lc)}
 .tl p{margin:3px 0 0;font-size:14px;line-height:1.5}
 .lt{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--lc);box-shadow:0 0 6px var(--lc);vertical-align:-1px;margin-inline-end:5px}
+.rl{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rl li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--panel);border-inline-start:5px solid var(--lc)}
+.rl li::before{counter-increment:r;content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--lc);color:#fff;display:grid;place-items:center;font:700 15px Anuphan,sans-serif}
+.rl b{font:700 15.5px/1.35 Anuphan,sans-serif;display:block}
+.rl p{margin:3px 0 0;font-size:14px;line-height:1.5}
+.rl .ref{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--lc) 18%,transparent);color:var(--ink)}
 .fe{fill:none;stroke-width:2.6;stroke-linecap:round}
 /* desktop: fit everything in one screen */
 @media(min-width:900px) and (min-height:620px){
@@ -326,7 +332,7 @@ const E=[
 ['1600','1737','เจ้าหนี้กองมรดก'],['1734','1737','บังคับต่อทายาท'],['1737','1739','ลำดับการชำระ'],['1737','1754','เจ้าหนี้ฟ้องใน 1 ปี'],['1745','1750','แบ่งแล้วสิ้นเจ้าของรวม'],['1745','1748','ทายาทผู้ครอบครอง'],['1754','1748','ข้อยกเว้นอายุความ'],['1754','1755','ผู้ยกอายุความได้'],['1754','1599','นับจากวันตาย']
 ];
 const SC=[
-['ทายาทโดยธรรม · ไม่มีคู่สมรส · ญาติสนิทตัดญาติห่าง',['1603','1620','1629','1630','1631','1632','1633','1639','1634']],
+['ทายาทโดยธรรม · ไม่มีคู่สมรส · ญาติสนิทตัดญาติห่าง',['1620','1629','1630','1633','1631','1632','1639','1634'],'nospouse'],
 ['ทายาทโดยธรรม · มีคู่สมรส (ม.1635–1638)',['1603','1620','1629','1457','1625','1635','1636','1637','1638']],
 ['ทายาทโดยพินัยกรรม',['1603','1646','1651','1652','1653','1673','1620','1698','1642','1699']],
 ['ตายพร้อมกัน · สาบสูญ · ทารกในครรภ์',['62','17','15','1604','1639']],
@@ -387,9 +393,15 @@ FIG.kids=()=>({h:'บุตร 3 ประเภท กับสิทธิร�
  <li style="--lc:${LC.r}">${lamp('r')}<div><b>ไฟแดง · บุตรนอกกฎหมายที่บิดายังไม่รับรอง</b><span class="tg">ไม่มีสิทธิรับมรดกบิดา</span><p>ไม่เข้า ม.1547 และไม่เข้า ม.1627 จึงไม่เป็นผู้สืบสันดานของบิดา · แต่ยังเป็นบุตรชอบด้วยกฎหมายของมารดา รับมรดกมารดาได้ตามปกติ (ม.1546) · ทางแก้คือฟ้องขอให้รับเด็กเป็นบุตรตามบรรพ 5</p></div></li>
  <li style="--lc:${LC.b}">${lamp('')}<div><b>เพิ่มเติม · บุตรบุญธรรม</b><span class="tg">รับมรดกผู้รับบุญธรรมได้</span><p>ถือเป็นผู้สืบสันดานของผู้รับบุญธรรม (ม.1627, 1598/28) และไม่สูญสิทธิในครอบครัวเดิม · แต่ผู้รับบุญธรรมไม่มีสิทธิรับมรดกของบุตรบุญธรรม (ม.1598/29)</p></div></li></ol>`,
  c:'ไฟเขียวรับได้ทั้งสองทาง ไฟเหลืองรับได้ทางเดียว (ลูกรับของพ่อ) ไฟแดงรับมรดกพ่อไม่ได้ · ทุกสีรับมรดกแม่ได้เสมอ'});
-const FM={'1546':['kids'],'1547':['kids'],'1598/28':['kids'],'1598/29':['kids'],'1629':['classes','kids'],'1630':['classes','desc'],'1632':['classes'],'1641':['classes'],'1635':['classes'],'1639':['stirpes','classes'],'1634':['stirpes','desc'],'1631':['desc'],'1633':['stirpes'],'1643':['desc'],'1644':['desc'],'1627':['kids','desc'],'1640':['desc']};
+FIG.nospouse=()=>{const c=PAL.h2[0],g=PAL.h1[0];return {h:'หลักพิจารณาส่วนแบ่ง: มีทายาทโดยธรรม แต่ไม่มีคู่สมรส',s:`<ol class="rl">
+ <li style="--lc:${c}"><div><b>ลำดับก่อนมีสิทธิก่อนลำดับหลัง</b><p>ตราบใดที่ยังมีทายาทในลำดับก่อน หรือมีผู้รับมรดกแทนที่ ลำดับถัดไปไม่ได้เลย (ญาติสนิทตัดญาติห่าง)</p><span class="ref">ม.1629 ว.1 + ม.1630 ว.1</span></div></li>
+ <li style="--lc:${g}"><div><b>บิดามารดารับพร้อมผู้สืบสันดาน</b><p>ข้อยกเว้นของข้อ 1: บิดามารดา (ลำดับ 2) ได้รับร่วมกับผู้สืบสันดาน (ลำดับ 1) โดยได้ส่วนเสมือนทายาทชั้นบุตร</p><span class="ref">ม.1630 วรรคท้าย</span></div></li>
+ <li style="--lc:${c}"><div><b>ผู้สืบสันดานคนเดียว ได้ทั้งหมด</b><p>ถ้าในลำดับหนึ่งมีทายาทโดยธรรมคนเดียว ทายาทคนนั้นได้ส่วนแบ่งทั้งหมด</p><span class="ref">ม.1633 วรรคท้าย</span></div></li>
+ <li style="--lc:${c}"><div><b>ลำดับเดียวกัน หลายคน ได้เท่ากัน</b><p>ทายาทโดยธรรมในลำดับเดียวกันได้รับส่วนแบ่งเท่ากัน · ในหมู่ผู้สืบสันดานต่างชั้น ชั้นสนิทที่สุดรับก่อน ชั้นถัดไปรับได้โดยแทนที่ (ม.1631, 1639) และแบ่งตามสาย (ม.1634)</p><span class="ref">ม.1633</span></div></li></ol>`,
+ c:'เรียงตามสไลด์ "ส่วนแบ่งมรดก" หน้า 81 · ม.1632 เป็นบทเชื่อมว่าการแบ่งระหว่างญาติใช้หลักเหล่านี้ ภายใต้ ม.1629 วรรคท้าย (คู่สมรส)'}};
+const FM={'1546':['kids'],'1547':['kids'],'1598/28':['kids'],'1598/29':['kids'],'1629':['classes','kids'],'1630':['nospouse','classes'],'1632':['nospouse'],'1641':['classes'],'1635':['classes'],'1639':['stirpes','classes'],'1634':['stirpes','desc'],'1631':['desc'],'1633':['nospouse','stirpes'],'1643':['desc'],'1644':['desc'],'1627':['kids','desc'],'1640':['desc']};
 const figs1=k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc0">${f.s}</div><figcaption>${f.c}</figcaption></figure>`};
-const figs=n=>(FM[n]||[]).map(k=>k==='kids'?figs1(k):(f=>`<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`)(FIG[k]())).join('');
+const figs=n=>(FM[n]||[]).map(k=>k==='kids'||k==='nospouse'?figs1(k):(f=>`<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`)(FIG[k]())).join('');
 const figsOld=n=>(FM[n]||[]).map(k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`}).join('');
 const id=n=>'m'+n.replace('/','-'),by=Object.fromEntries(D.map(d=>[d[0],d])),gi=Object.fromEntries(G.map((g,i)=>[g[0],i]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
