@@ -104,6 +104,15 @@ svg#ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-ind
 @media(max-width:560px){.fig svg{width:500px;max-width:none}.fig .sc::after{content:'↔ ปัดซ้ายขวาเพื่อดูทั้งภาพ';display:block;position:sticky;left:0;font-size:12.5px;color:var(--mute);margin-top:4px}}
 .fig figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.45}
 .fn rect{stroke-width:2.2}.ft{font:700 15px Anuphan,sans-serif}.fs{font:12.5px Sarabun,sans-serif}.fa{font:13px Sarabun,sans-serif;fill:var(--ink)}.fa b,.fab{font-weight:700}
+.tl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--panel);border-inline-start:5px solid var(--lc)}
+.lamp{width:30px;padding:4px 0;border-radius:9px;background:#1d2326;display:grid;justify-items:center;gap:4px;box-shadow:inset 0 0 0 1.5px #ffffff22}
+.lamp i{width:18px;height:18px;border-radius:50%;background:#3a4246}
+.lamp i.on{background:var(--lc);box-shadow:0 0 10px var(--lc),0 0 3px #fff8 inset}
+.tl b{font:700 16px/1.25 Anuphan,sans-serif;display:block}
+.tl .tg{display:inline-block;margin:3px 0 2px;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;background:var(--lc)}
+.tl p{margin:3px 0 0;font-size:14px;line-height:1.5}
+.lt{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--lc);box-shadow:0 0 6px var(--lc);vertical-align:-1px;margin-inline-end:5px}
 .fe{fill:none;stroke-width:2.6;stroke-linecap:round}
 /* desktop: fit everything in one screen */
 @media(min-width:900px) and (min-height:620px){
@@ -323,7 +332,7 @@ const SC=[
 ['ทายาทโดยพินัยกรรม',['1603','1646','1651','1652','1653','1673','1620','1698','1642','1699']],
 ['ใครได้มรดกเท่าไร (ไม่มีพินัยกรรม)',['1599','1600','1474','1625','1620','1629','1630','1631','1633','1635','1639']],
 ['ตายพร้อมกัน · สาบสูญ · ทารกในครรภ์',['62','17','15','1604','1639']],
-['ลูกนอกสมรส · บุตรบุญธรรม',['1546','1547','1627','1598/28','1598/29','1629']],
+['บุตร 3 ประเภท · ไฟเขียว เหลือง แดง',['1546','1547','1627','1629','1598/28','1598/29'],'kids'],
 ['ภิกษุกับมรดก',['1622','1623','1624','1754']],
 ['รับมรดกแทนที่: ได้หรือไม่ ได้เท่าไร',['1629','1639','1641','1642','1643','1644','1645','1640','1634']],
 ['ทายาทเสียสิทธิ: กำจัด ตัด สละ',['1605','1606','1607','1608','1609','1611','1612','1613','1614','1615','1619','1639']],
@@ -371,8 +380,19 @@ const FIG={
   ${nd(130,200,140,52,'หลาน ข1','แทนที่ ข · ได้ 1/6',P)}${nd(290,200,140,52,'หลาน ข2','แทนที่ ข · ได้ 1/6',P)}</svg>`,
   c:'ส่วนของ ข (1/3) ตกแก่ลูกของ ข แล้วแบ่งเท่ากันในสายนั้น คนละ 1/6 ไม่ได้นับหัวรวมกับ ก และ ค (ถ้านับหัวจะได้คนละ 1/4 ซึ่งผิด) · สมมติว่าไม่มีคู่สมรสและบิดามารดาของเจ้ามรดก'}}
 };
-const FM={'1629':['classes'],'1630':['classes'],'1632':['classes'],'1641':['classes'],'1635':['classes'],'1639':['stirpes','classes'],'1634':['stirpes','desc'],'1631':['desc'],'1633':['stirpes'],'1643':['desc'],'1644':['desc'],'1627':['desc'],'1640':['desc']};
-const figs=n=>(FM[n]||[]).map(k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`}).join('');
+const LC={g:'#1fae4b',y:'#f2b705',r:'#e0322b',b:'#2f7fd8'};
+const LT={'1546':'g','1547':'g','1627':'y','1598/28':'b','1598/29':'b'};
+const lamp=k=>`<span class="lamp" aria-hidden="true">${['r','y','g'].map(c=>`<i class="${c===k?'on':''}"></i>`).join('')}</span>`;
+FIG.kids=()=>({h:'บุตร 3 ประเภท กับสิทธิรับมรดกของบิดา',s:`<ol class="tl">
+ <li style="--lc:${LC.g}">${lamp('g')}<div><b>ไฟเขียว · บุตรชอบด้วยกฎหมาย</b><span class="tg">รับมรดกบิดาและมารดาได้</span><p>เป็นบุตรชอบด้วยกฎหมายของมารดาเสมอ (ม.1546) และของบิดาเมื่อบิดามารดาสมรสกันภายหลัง บิดาจดทะเบียนรับเป็นบุตร หรือศาลพิพากษาว่าเป็นบุตร (ม.1547) · เป็นทายาทลำดับ 1 ของทั้งสองฝ่าย และบิดามารดาก็เป็นทายาทลำดับ 2 ของบุตรด้วย</p></div></li>
+ <li style="--lc:${LC.y}">${lamp('y')}<div><b>ไฟเหลือง · บุตรนอกกฎหมายที่บิดารับรองแล้ว</b><span class="tg" style="color:#2a2000">รับมรดกบิดาได้ (ทางเดียว)</span><p>ถือเป็นผู้สืบสันดานเหมือนบุตรชอบด้วยกฎหมาย เฉพาะการรับมรดกของบิดา (ม.1627) การรับรองดูจากพฤติการณ์ เช่น ให้ใช้นามสกุล แจ้งเกิดว่าเป็นบิดา ส่งเสียเลี้ยงดู (แนวคำพิพากษา) · แต่บิดาไม่ใช่บิดาชอบด้วยกฎหมาย จึงไม่เป็นทายาทลำดับ 2 ของบุตร (แนวตำรา/ฎีกา ควรตรวจประกอบ)</p></div></li>
+ <li style="--lc:${LC.r}">${lamp('r')}<div><b>ไฟแดง · บุตรนอกกฎหมายที่บิดายังไม่รับรอง</b><span class="tg">ไม่มีสิทธิรับมรดกบิดา</span><p>ไม่เข้า ม.1547 และไม่เข้า ม.1627 จึงไม่เป็นผู้สืบสันดานของบิดา · แต่ยังเป็นบุตรชอบด้วยกฎหมายของมารดา รับมรดกมารดาได้ตามปกติ (ม.1546) · ทางแก้คือฟ้องขอให้รับเด็กเป็นบุตรตามบรรพ 5</p></div></li>
+ <li style="--lc:${LC.b}">${lamp('')}<div><b>เพิ่มเติม · บุตรบุญธรรม</b><span class="tg">รับมรดกผู้รับบุญธรรมได้</span><p>ถือเป็นผู้สืบสันดานของผู้รับบุญธรรม (ม.1627, 1598/28) และไม่สูญสิทธิในครอบครัวเดิม · แต่ผู้รับบุญธรรมไม่มีสิทธิรับมรดกของบุตรบุญธรรม (ม.1598/29)</p></div></li></ol>`,
+ c:'ไฟเขียวรับได้ทั้งสองทาง ไฟเหลืองรับได้ทางเดียว (ลูกรับของพ่อ) ไฟแดงรับมรดกพ่อไม่ได้ · ทุกสีรับมรดกแม่ได้เสมอ'});
+const FM={'1546':['kids'],'1547':['kids'],'1598/28':['kids'],'1598/29':['kids'],'1629':['classes','kids'],'1630':['classes'],'1632':['classes'],'1641':['classes'],'1635':['classes'],'1639':['stirpes','classes'],'1634':['stirpes','desc'],'1631':['desc'],'1633':['stirpes'],'1643':['desc'],'1644':['desc'],'1627':['kids','desc'],'1640':['desc']};
+const figs1=k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc0">${f.s}</div><figcaption>${f.c}</figcaption></figure>`};
+const figs=n=>(FM[n]||[]).map(k=>k==='kids'?figs1(k):(f=>`<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`)(FIG[k]())).join('');
+const figsOld=n=>(FM[n]||[]).map(k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`}).join('');
 const id=n=>'m'+n.replace('/','-'),by=Object.fromEntries(D.map(d=>[d[0],d])),gi=Object.fromEntries(G.map((g,i)=>[g[0],i]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=document.getElementById('stage'),lanes=document.getElementById('lanes'),ov=document.getElementById('ov'),dock=document.getElementById('dock'),q=document.getElementById('q'),scSel=document.getElementById('sc');
@@ -450,7 +470,7 @@ const fmt=t=>esc(t).split('\n').map(p=>`<span class="p">${p}</span>`).join('');
 const li=(t,v,none)=>`<li><b>${t}:</b> ${v&&v!=='—'?esc(v):none}</li>`;
 function show(){
  if(scn!==null){const s=SC[scn];dock.style.removeProperty('--f');
-  dock.innerHTML=`<div class="dh"><div class="gi">${ico('h2',24)}</div><div><h2>${s[0]}</h2><p>ไล่ตามลำดับเลขบนแผนผัง แตะมาตราเพื่ออ่านตัวบท</p></div><button class="x" aria-label="ปิด">×</button></div><div class="db"><div class="exp" style="grid-column:1/-1"><ol class="steps">${s[1].map((n,i)=>`<li><button data-go="${n}" style="${cv(by[n][1])}"><span class="k">${i+1}</span><b>ม.${n}</b><span>${esc(by[n][2])} — <span class="note">${esc(by[n][6])}</span></span></button></li>`).join('')}</ol></div></div>`;return}
+  dock.innerHTML=`<div class="dh"><div class="gi">${ico('h2',24)}</div><div><h2>${s[0]}</h2><p>ไล่ตามลำดับเลขบนแผนผัง แตะมาตราเพื่ออ่านตัวบท</p></div><button class="x" aria-label="ปิด">×</button></div><div class="db"><div class="exp" style="grid-column:1/-1">${s[2]?figs1(s[2]):''}<ol class="steps">${s[1].map((n,i)=>`<li><button data-go="${n}" style="${cv(by[n][1])}"><span class="k">${i+1}</span><b>${s[2]&&LT[n]?`<span class="lt" style="--lc:${LC[LT[n]]}"></span>`:''}ม.${n}</b><span>${esc(by[n][2])} — <span class="note">${esc(by[n][6])}</span></span></button></li>`).join('')}</ol></div></div>`;return}
  if(!sel){dock.style.removeProperty('--f');
   dock.innerHTML=`<div class="dh"><div class="gi">${ico('w1',24)}</div><div><h2>เลือกมาตราบนแผนผัง</h2><p>ด้านซ้ายจะขึ้นตัวบท ด้านขวาเป็นคำอธิบาย และเส้นสีจะโยงไปยังมาตราที่เกี่ยวข้อง</p></div><button class="x" aria-label="ปิด">×</button></div><div class="db"><div class="law"><h3>อ่านแผนผังอย่างไร</h3><p>คอลัมน์เรียงซ้ายไปขวาตามลำดับการคิดเรื่องมรดก: ตายแล้วมรดกตกทอด → ใครเสียสิทธิ → ทายาทโดยธรรม → พินัยกรรม → ผู้จัดการ หนี้ การแบ่ง และอายุความ คอลัมน์ขวาสุดคือมาตรานอกบรรพ 6 ที่ใช้คู่กัน</p><div class="legend">${G.map(([k,t])=>`<span style="--f:${fill(k)}">${t}</span>`).join('')}</div></div><div class="exp"><h3>ลองเริ่มจาก</h3><ul class="lk-list">${['1629','1635','1639','1606','1656','1754'].map(n=>`<li><button data-go="${n}" style="${cv(by[n][1])}"><b>ม.${n}</b>${esc(by[n][2])}</button></li>`).join('')}</ul><p class="note" style="margin-top:12px">${D.length} มาตรา · ${E.length} เส้นเชื่อมโยง · เลือก "เส้นทางตามโจทย์" ด้านบนเพื่อไล่มาตราตามลำดับการวินิจฉัย</p></div></div>`;return}
  const d=by[sel],g=G[gi[d[1]]];
