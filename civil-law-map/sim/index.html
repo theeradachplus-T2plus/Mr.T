@@ -164,14 +164,19 @@ const WCK={
  '1663':['มีพฤติการณ์พิเศษ เช่น ใกล้ความตาย โรคระบาด สงคราม','แสดงเจตนาต่อหน้าพยาน 2 คนซึ่งอยู่พร้อมกัน','พยานไปแจ้งนายอำเภอโดยไม่ชักช้า พร้อมวัน สถานที่ พฤติการณ์','นายอำเภอจด และพยาน 2 คนลงลายมือชื่อ','ผู้ทำตายก่อนพ้น 1 เดือนนับแต่กลับมาทำแบบอื่นได้ (ม.1664)']};
 const WK={spec:'เฉพาะ · ระบุเงิน/ทรัพย์',gen:'ทั่วไป · เศษส่วน',all:'ทั่วไป · ทั้งหมด'};
 const WS={alive:'มีชีวิต รับได้',pre:'ตายก่อนผู้ทำพินัยกรรม',ren:'สละพินัยกรรม',wit:'เป็นพยาน/ผู้เขียน (หรือคู่สมรสของเขา)'};
-const W=(n,k,v,s='alive')=>({n,k,v,s});
+const W=(n,k,v,s='alive',who='out')=>({n,k,v,s,who});
+function heirs(){const o=[['out','คนนอก (พิมพ์ชื่อ)']];
+ if(S.sp==='reg')o.push(['คู่สมรส','คู่สมรส']);if(S.sp==='unreg')o.push(['คู่อยู่กิน','คู่อยู่กิน (ไม่จดทะเบียน)']);
+ if(S.fa!=='dead')o.push(['บิดา','บิดา']);if(S.mo!=='dead')o.push(['มารดา','มารดา']);
+ for(const k of ['c1','c3','c4','c6'])S[k].forEach((_,i)=>o.push([pname(k,[i+1]),pname(k,[i+1])]));return o}
+function heirP(key){for(const k of ['c1','c3','c4','c6']){const i=S[k].findIndex((_,i)=>pname(k,[i+1])===key);if(i>=0)return S[k][i]}return null}
 function willHTML(){
  const ck=S.wf==='none'?'':`<div class="ck"><b>ตรวจแบบ (ไม่ครบ = โมฆะ ม.1705)</b>${WCK[S.wf].map((c,i)=>`<label><input type="checkbox" data-w="c" data-i="${i}" ${S.wc[S.wf+i]===false?'':'checked'}>${c}</label>`).join('')}<label><input type="checkbox" data-w="c" data-i="age" ${S.wc.age===false?'':'checked'}>ผู้ทำอายุครบ 15 ปีบริบูรณ์ (ม.1703)</label>${WCK[S.wf].some((c,i)=>S.wc[S.wf+i]===false)||S.wc.age===false?'<div class="vd no">✗ พินัยกรรมเป็นโมฆะ ทรัพย์ทั้งหมดไปทายาทโดยธรรม</div>':'<div class="vd ok">✓ ถูกแบบ พินัยกรรมสมบูรณ์</div>'}</div>`;
- const cl=S.wf==='none'?'':S.wl.map((c,i)=>`<div class="wl"><label>ผู้รับพินัยกรรม<input data-wl="${i}" data-f="n" value="${c.n.replace(/"/g,'&quot;')}"></label>
+ const H=heirs();const cl=S.wf==='none'?'':S.wl.map((c,i)=>{if(!H.some(h=>h[0]===c.who))c.who='out';return `<div class="wl"><label>ผู้รับพินัยกรรม<select data-wl="${i}" data-f="who">${H.map(h=>`<option value="${h[0]}"${h[0]===c.who?' selected':''}>${h[1]}</option>`).join('')}</select>${c.who==='out'?`<input data-wl="${i}" data-f="n" aria-label="ชื่อผู้รับ" style="margin-top:4px" value="${c.n.replace(/"/g,'&quot;')}">`:''}</label>
  <label>ประเภทข้อกำหนด<select data-wl="${i}" data-f="k">${opt(WK,c.k)}</select></label>
  <label>${c.k==='spec'?'จำนวนเงิน (บาท)':c.k==='gen'?'เศษส่วน เช่น 1/3':'—'}<input data-wl="${i}" data-f="v" value="${c.k==='all'?'ทั้งหมด':c.v}" ${c.k==='all'?'disabled':''}></label>
  <button class="x" data-wdel="${i}" aria-label="ลบข้อกำหนด ${i+1}">×</button>
- <label class="st">สถานะผู้รับ<select data-wl="${i}" data-f="s">${opt(WS,c.s)}</select></label></div>`).join('')+`<button class="add" data-wadd="1">+ เพิ่มข้อกำหนด</button>`;
+ <label class="st">สถานะผู้รับ<select data-wl="${i}" data-f="s">${opt(WS,c.s)}</select></label></div>`}).join('')+`<button class="add" data-wadd="1">+ เพิ่มข้อกำหนด</button>`;
  $('will').innerHTML=`<div class="fl"><label class="w">แบบพินัยกรรม<select data-w="f">${opt(WF,S.wf)}</select></label></div>${ck}${cl}`;
 }
 const TY2={leg:'บุตรชอบด้วยกฎหมาย',ack:'นอกสมรส · บิดารับรองแล้ว',unackM:'นอกสมรส · ต่อจากสายแม่',unack:'นอกสมรส · บิดายังไม่รับรอง',adopt:'บุตรบุญธรรม (จดทะเบียน)',adoptN:'บุตรบุญธรรม (ไม่จดทะเบียน)'};
@@ -188,6 +193,7 @@ const PRE=[
  ['หลานหลายประเภท',()=>({...blank(),own:1.2e6,c1:[P('leg','pre',0,[K('alive',[],'leg'),K('alive',[],'adopt'),K('alive',[],'unack')]),P('adopt','pre',0,[K()]),P('leg','pre',0,[K('alive',[],'ack')])]})],
  ['พินัยกรรม 3 ข้อ',()=>({...blank(),own:1.2e6,wf:'1656',wl:[W('เพื่อน ส','spec',3e5),W('วัด ก','gen','1/4'),W('พยาน ข','spec',1e5,'wit')],c1:[P(),P()]})],
  ['พินัยกรรมโมฆะ',()=>({...blank(),own:1e6,wf:'1657',wc:{'16570':false},wl:[W('เพื่อน ส','all','')],c1:[P(),P()]})],
+ ['ทายาทรับพินัยกรรม',()=>({...blank(),sp:'reg',own:1.2e6,joint:8e5,wf:'1656',wl:[W('','spec',4e5,'alive','ลูก 1'),W('','gen','1/4','alive','คู่สมรส'),W('','spec',1e5,'alive','ลูก 3')],c1:[P(),P('leg','monk'),P('leg','pre',1)]})],
  ['ยกให้ทั้งหมด',()=>({...blank(),own:8e5,wf:'1658',wl:[W('มูลนิธิ ค','all','')],c1:[P()],fa:'alive'})],
  ['ไม่มีญาติเลย',()=>({...blank(),own:5e5,debt:1e5,wf:'1656',wl:[W('เพื่อน ส','spec',1e5)]})]
 ];
@@ -212,7 +218,7 @@ function rowHTML(k,p,path){
 }
 function at(id){const [k,ix]=id.split(':');let arr=S[k],p;for(const i of ix.split(',').map(Number)){p=arr[i];arr=p.kids||[]}return p}
 function parentArr(id){const [k,ix]=id.split(':');const a=ix.split(',').map(Number);let arr=S[k];for(const i of a.slice(0,-1))arr=arr[i].kids;return [arr,a[a.length-1]]}
-function paint(){
+function paint(){S.wl.forEach(c=>c.who=c.who||'out');
  for(const k of ['c1','c3','c4','c6'])$(k).innerHTML=S[k].map((p,i)=>rowHTML(k,p,[i+1])).join('')||`<p class="hint" style="margin:0">ไม่มี</p>`;
  for(const k of ['sex','sp','own','joint','debt','fa','mo','gp'])$(k).value=S[k];
  willHTML();
@@ -228,15 +234,17 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.p){at(t.dataset.p)[t.dataset.f]=t.value}
  else if(t.dataset.w==='f'){S.wf=t.value;if(S.wf!=='none'&&!S.wl.length)S.wl.push(W('เพื่อน ส','spec',300000));willHTML()}
  else if(t.dataset.w==='c'){S.wc[t.dataset.i==='age'?'age':S.wf+t.dataset.i]=t.checked;willHTML()}
- else if(t.dataset.wl){const c=S.wl[+t.dataset.wl];c[t.dataset.f]=t.value;if(t.dataset.f==='k'){if(c.k==='gen')c.v='1/3';if(c.k==='spec')c.v=100000;willHTML()}}
- else sync();run()});
+ else if(t.dataset.wl){const c=S.wl[+t.dataset.wl];c[t.dataset.f]=t.value;if(t.dataset.f==='k'){if(c.k==='gen')c.v='1/3';if(c.k==='spec')c.v=100000;willHTML()}if(t.dataset.f==='who')willHTML()}
+ else{sync();willHTML()}run()});
 document.addEventListener('change',e=>{if(e.target.dataset.p||e.target.dataset.w||e.target.tagName==='SELECT')run()});
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.add){S[t.dataset.add].push(P());paint()}
  if(t.dataset.kid){const p=at(t.dataset.kid);(p.kids=p.kids||[]).push(K());paint()}
  if(t.dataset.wadd){S.wl.push(W('ผู้รับ '+(S.wl.length+1),'spec',100000));willHTML();run()}
  if(t.dataset.wdel){S.wl.splice(+t.dataset.wdel,1);willHTML();run()}
- if(t.dataset.del){const [a,i]=parentArr(t.dataset.del);a.splice(i,1);paint()}});
+ if(t.dataset.del){const [a,i]=parentArr(t.dataset.del);const [k,ix]=t.dataset.del.split(':');
+  if(!ix.includes(','))S.wl.forEach(c=>{for(let j=i;j<a.length;j++)if(c.who===pname(k,[j+1]))c.who=j===i?'out':pname(k,[j]),c._m=1;});
+  S.wl.forEach(c=>delete c._m);a.splice(i,1);paint()}});
 $('hide').onchange=()=>$('mask').classList.toggle('h',$('hide').checked);
 $('reveal').onclick=()=>$('mask').classList.remove('h');
 
@@ -287,14 +295,18 @@ function calc(S){
    S.wl.forEach(c=>outs.push({n:`${c.n} (ผู้รับพินัยกรรม)`,why:'พินัยกรรมเป็นโมฆะทั้งฉบับ',ref:(young?'ม.1703 ':'')+'ม.1705'}));
   } else {
    const eff=[];
-   S.wl.forEach(c=>{const nm=`${c.n} (ผู้รับพินัยกรรม)`;
+   S.wl.forEach(c=>{const heir=c.who&&c.who!=='out',nm=heir?`${c.who} · ตามพินัยกรรม`:`${c.n} (ผู้รับพินัยกรรม)`,hp=heir?heirP(c.who):null;
+    if(hp&&hp.s==='pre'&&c.s==='alive')c={...c,s:'pre'};
     if(c.s==='pre'){outs.push({n:nm,why:'ตายก่อนผู้ทำพินัยกรรม ข้อกำหนดตกไป ลูกของเขารับแทนที่ไม่ได้ ทรัพย์รายนี้กลับไปทายาทโดยธรรม',ref:'ม.1698(1) ม.1642 ม.1699'});return}
     if(c.s==='ren'){outs.push({n:nm,why:'สละพินัยกรรม ข้อกำหนดตกไป ทรัพย์รายนี้กลับไปทายาทโดยธรรม',ref:'ม.1698(3) ม.1699'});return}
     if(c.s==='wit'){outs.push({n:nm,why:'ผู้เขียน พยาน หรือคู่สมรสของเขา รับทรัพย์ตามพินัยกรรมนั้นไม่ได้ ข้อกำหนดนี้เป็นโมฆะ (ข้ออื่นยังใช้ได้)',ref:'ม.1653 ม.1705 ม.1699'});return}
     let amt=0,f=null,why,ref;
     if(c.k==='spec'){amt=Math.max(0,+c.v||0);why='ผู้รับพินัยกรรมลักษณะเฉพาะ รับเฉพาะทรัพย์ที่ระบุ รับผิดเกี่ยวกับทรัพย์นั้นเท่านั้น';ref='ม.1651(2)'}
     else{const m=String(c.v).match(/(\d+)\s*\/\s*(\d+)/);f=c.k==='all'?[1,1]:m&&+m[2]?fr(+m[1],+m[2]):[0,1];amt=net*f[0]/f[1];why='ผู้รับพินัยกรรมลักษณะทั่วไป สิทธิและความรับผิดเหมือนทายาทโดยธรรม';ref='ม.1651(1)'}
-    eff.push({n:nm,k:'leg',amt,f,why,ref,all:c.k==='all'})});
+    if(heir){why+=' · เป็นทายาทโดยธรรมด้วย จึงได้ทั้งตามพินัยกรรมและส่วนแบ่งโดยธรรมจากส่วนที่ไม่ได้จำหน่าย';ref+=' ม.1620_ว.2'}
+    if(hp&&hp.s==='monk'){why+=' · พระภิกษุรับตามพินัยกรรมได้ แม้เรียกร้องในฐานะทายาทโดยธรรมไม่ได้';ref+=' ม.1622_ว.2'}
+    if(c.who==='คู่อยู่กิน'){why+=' · ไม่ใช่ทายาทโดยธรรม แต่รับตามพินัยกรรมได้'}
+    eff.push({n:nm,key:heir?c.who:nm,k:'leg',amt,f,why,ref,all:c.k==='all'})});
    const tot=eff.reduce((a,x)=>a+x.amt,0);
    if(tot>net&&tot>0){const r=net/tot;eff.forEach(x=>{x.amt*=r;x.f=null;x.why+=' · ข้อกำหนดรวมเกินกองมรดก ลดตามสัดส่วน (สมมติฐานของเครื่องจำลอง)'})}
    eff.forEach(x=>rec.push(x));
@@ -302,7 +314,7 @@ function calc(S){
    steps.push(`พินัยกรรม${WF[S.wf]} สมบูรณ์ · ข้อกำหนดที่มีผล ${eff.length} ข้อ รวม ${fmt(used)} ${R('ม.'+S.wf+' ม.1651')}${S.joint&&reg?' · ยกได้เฉพาะส่วนของผู้ตาย ไม่รวมครึ่งสินสมรสของคู่สมรส '+R('ม.1481'):''}`);
    if(rest>0.004)steps.push(`ส่วนที่พินัยกรรมไม่ได้จำหน่ายหรือข้อกำหนดตกไป <b>${fmt(rest)}</b> แบ่งให้ทายาทโดยธรรม ${R('ม.1620_ว.2 ม.1699')}`);
    else if(eff.length){wAll=true;rest=0;steps.push(`พินัยกรรมจำหน่ายทรัพย์หมดแล้ว ทายาทโดยธรรมที่ไม่ได้ประโยชน์จากพินัยกรรมถือว่าถูกตัด ${R('ม.1608_ว.ท้าย')}`);
-    outs.push({n:'ทายาทโดยธรรมทุกคน',why:'พินัยกรรมจำหน่ายทรัพย์มรดกหมด จึงถือว่าถูกตัดมิให้รับมรดก',ref:'ม.1608_ว.ท้าย'})}
+    outs.push({n:eff.some(x=>x.key!==x.n)?'ทายาทโดยธรรมที่ไม่ได้ประโยชน์จากพินัยกรรม':'ทายาทโดยธรรมทุกคน',why:'พินัยกรรมจำหน่ายทรัพย์มรดกหมด จึงถือว่าถูกตัดมิให้รับมรดก',ref:'ม.1608_ว.ท้าย'})}
   }
  }
  if(wAll)return {steps,rec,outs,spOwn,estate,net,rest,reg,unreg};
@@ -313,7 +325,7 @@ function calc(S){
   if(p.t==='unack'&&S.sex==='m'){ok=false;why='บิดายังไม่รับรอง ไม่ใช่ผู้สืบสันดานของบิดา (เว้นแต่ภายหลังสมรส จดทะเบียน หรือศาลพิพากษา)';outs.push({n:nm,why,ref:'ม.1547 ม.1627'})}
   if(p.t==='adoptN'){ok=false;why='ไม่จดทะเบียน การรับบุตรบุญธรรมไม่สมบูรณ์';outs.push({n:nm,why,ref:'ม.1598/27'})}
   if(!ok){if(cnt(p))outs.push({n:`ผู้สืบสันดานของ${nm} (${cnt(p)} คน)`,why:'ไม่มีสิทธิผ่านคนที่ไม่ใช่ทายาท',ref:'ม.1639'});return}
-  const t=line('c1',p,[i+1],outs);if(t){t.forEach(x=>{if(x.k==='c1'&&p.t!=='leg')x.n+=` (${{ack:'บิดารับรอง',unack:'นอกสมรส',adopt:'บุตรบุญธรรม'}[p.t]})`;if(!x.why){x.why=(p.t==='adopt'?'บุตรบุญธรรมเป็นผู้สืบสันดานเหมือนบุตรชอบด้วยกฎหมาย':p.t==='leg'?'ผู้สืบสันดาน':(S.sex==='f'?'เป็นบุตรชอบด้วยกฎหมายของมารดาเสมอ':'บุตรที่บิดารับรองถือเป็นผู้สืบสันดาน'));x.ref=(p.t==='adopt'?'ม.1627 ม.1598/28':p.t==='leg'?'ม.1629(1)':(S.sex==='f'?'ม.1546':'ม.1627'))+' ม.1633'}});L1.push(t)}});
+  const t=line('c1',p,[i+1],outs);if(t){t.forEach(x=>{x.key=x.n;if(x.k==='c1'&&p.t!=='leg')x.n+=` (${{ack:'บิดารับรอง',unack:'นอกสมรส',adopt:'บุตรบุญธรรม'}[p.t]})`;if(!x.why){x.why=(p.t==='adopt'?'บุตรบุญธรรมเป็นผู้สืบสันดานเหมือนบุตรชอบด้วยกฎหมาย':p.t==='leg'?'ผู้สืบสันดาน':(S.sex==='f'?'เป็นบุตรชอบด้วยกฎหมายของมารดาเสมอ':'บุตรที่บิดารับรองถือเป็นผู้สืบสันดาน'));x.ref=(p.t==='adopt'?'ม.1627 ม.1598/28':p.t==='leg'?'ม.1629(1)':(S.sex==='f'?'ม.1546':'ม.1627'))+' ม.1633'}});L1.push(t)}});
  const par=[];
  if(S.fa==='alive')par.push({n:'บิดา',k:'pa'});else if(S.fa==='illeg')outs.push({n:'บิดา',why:'ไม่ใช่บิดาชอบด้วยกฎหมายของผู้ตาย จึงไม่ใช่ทายาทลำดับ 2 (แนวตำรา)',ref:'ม.1629(2) ม.1547'});
  if(S.mo==='alive')par.push({n:'มารดา',k:'pa'});
@@ -357,7 +369,7 @@ function calc(S){
 }
 function run(){
  const o=calc(S);
- const spTot=o.rec.filter(r=>r.k==='sp').reduce((a,r)=>a+r.amt,0)+(o.reg||o.unreg?o.spOwn:0);
+ const spTot=o.rec.filter(r=>r.k==='sp'||(r.key==='คู่สมรส'||r.key==='คู่อยู่กิน')).reduce((a,r)=>a+r.amt,0)+(o.reg||o.unreg?o.spOwn:0);
  const bar=o.rec.filter(r=>r.amt>0).map(r=>`<div style="--c:${COL[r.k]};flex:${r.amt}" title="${r.n} ${fmt(r.amt)}">${o.rec.length>8?'':r.n}</div>`).join('');
  const monk=o.rec.some(r=>r.monk);
  $('out').innerHTML=`<h2>ผลการแบ่ง</h2>
@@ -371,10 +383,12 @@ function run(){
  ${o.rec.map(r=>`<tr><td><div class="who" style="--c:${COL[r.k]}"><i></i><div><b>${r.n}</b><small>${r.why}</small>${R(r.ref)}${r.monk?`<div class="monk">⚠ เป็นพระ: ส่วนนี้เป็นของเขาตามฐานะทายาท แต่เรียกร้องไม่ได้ขณะยังเป็นพระ ต้องสึกแล้วเรียกร้องภายในอายุความ ม.1754 · ไม่ตกแก่คนอื่นโดยอัตโนมัติ (ม.1622)</div>`:''}</div></div></td>
  <td class="n">${r.f?frs(r.f)+(r.k==='leg'?'<small>ของกองสุทธิ</small>':r.k!=='st'&&o.rest!==o.net?'<small>ของส่วนแบ่งโดยธรรม</small>':''):'—'}</td><td class="n"><b>${fmt(r.amt)}</b></td></tr>`).join('')||'<tr><td colspan="3" class="cap">ไม่มี</td></tr>'}
  </tbody></table></div>
+ ${(()=>{const m=new Map();o.rec.forEach(r=>{const k=r.key||r.n;m.set(k,(m.get(k)||[]).concat(r))});const d=[...m].filter(([k,a])=>a.length>1);
+  return d.length?`<h3 style="margin:16px 0 4px;font-size:16px">Σ รวมรายคน (ได้ทั้งตามพินัยกรรมและโดยธรรม)</h3><div class="tw"><table><tbody>${d.map(([k,a])=>`<tr><td><b>${k}</b><small>${a.map(r=>`${r.k==='leg'?'ตามพินัยกรรม':'โดยธรรม'} ${fmt(r.amt)}`).join(' + ')}</small></td><td class="n"><b>${fmt(a.reduce((s,r)=>s+r.amt,0))}</b></td></tr>`).join('')}</tbody></table></div>`:''})()}
  ${o.outs.length?`<h3 style="margin:16px 0 4px;font-size:16px;color:var(--bad)">✗ ไม่ได้ (หรือไม่ได้ในฐานะนี้)</h3>
  <div class="tw"><table class="no"><tbody>${o.outs.map(x=>`<tr><td><b>${x.n}</b><small>${x.why}</small>${R(x.ref)}</td></tr>`).join('')}</tbody></table></div>`:''}
  <h3 style="margin:16px 0 2px;font-size:16px">ขั้นตอนคิด</h3><ol class="st">${o.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
- <div class="warn"><b>ขอบเขต:</b> คิดแบบทายาทโดยธรรม + พินัยกรรม (ผู้รับเป็นคนนอก ไม่ใช่ทายาทโดยธรรม) · แทนที่ได้หลายชั้นจนหมดสาย สูงสุด 6 ชั้น (ม.1639) · ประเภทบุตรของหลานลงไป เทียบกับคนก่อนหน้าในสาย · บุตรบุญธรรมของผู้ตายก่อนรับแทนที่ไม่ได้ (ม.1643, ฎ.2495/2540) แต่ลูกของบุตรบุญธรรมของเจ้ามรดกแทนที่ได้ (ฎ.290/2494) · บิดามารดานับคนละส่วนเมื่อมีลูก และผลของการถูกตัดต่อลูกของผู้ถูกตัด เป็นแนวตำรา ควรเทียบคำสอนของอาจารย์ · ไม่ใช่คำปรึกษากฎหมายสำหรับคดีจริง</div>`;
+ <div class="warn"><b>ขอบเขต:</b> คิดแบบทายาทโดยธรรม + พินัยกรรม (ผู้รับเป็นคนนอกหรือทายาทก็ได้ ทายาทที่ได้ตามพินัยกรรมยังได้ส่วนโดยธรรมจากส่วนที่เหลือ) · แทนที่ได้หลายชั้นจนหมดสาย สูงสุด 6 ชั้น (ม.1639) · ประเภทบุตรของหลานลงไป เทียบกับคนก่อนหน้าในสาย · บุตรบุญธรรมของผู้ตายก่อนรับแทนที่ไม่ได้ (ม.1643, ฎ.2495/2540) แต่ลูกของบุตรบุญธรรมของเจ้ามรดกแทนที่ได้ (ฎ.290/2494) · บิดามารดานับคนละส่วนเมื่อมีลูก และผลของการถูกตัดต่อลูกของผู้ถูกตัด เป็นแนวตำรา ควรเทียบคำสอนของอาจารย์ · ไม่ใช่คำปรึกษากฎหมายสำหรับคดีจริง</div>`;
  const ss=[...new Set([...$('out').querySelectorAll('[data-s]')].map(b=>b.dataset.s))].sort((a,b)=>parseFloat(a.replace('/','.'))-parseFloat(b.replace('/','.')));
  if(ss.length)$('out').insertAdjacentHTML('beforeend',`<details class="laws" ${window.lawOpen?'open':''}><summary>📜 ตัวบทที่อ้างในโจทย์นี้ (${ss.length} มาตรา)</summary><p class="cap" style="margin:2px 0 4px">ตัวบทจาก ป.พ.พ. ฉบับปัจจุบัน · กดป้ายมาตราในตารางเพื่อเปิดดูทีละมาตรา</p>${ss.map(s=>`<div class="lw" id="lw-${s.replace('/','-')}"><h4>มาตรา ${s}${LBL[s]?` <small style="color:var(--mute);font-weight:400">· ${LBL[s]}</small>`:''}</h4><p>${LAW[s]}</p></div>`).join('')}</details>`);
  if($('hide').checked)$('mask').classList.add('h');
