@@ -120,6 +120,14 @@ svg#ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-ind
 .rl p{margin:3px 0 0;font-size:14px;line-height:1.5}
 .rl .ref{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--lc) 18%,transparent);color:var(--ink)}
 .ct{font:700 14.5px Anuphan,sans-serif;fill:#fff}.cs{font:600 13px Sarabun,sans-serif;fill:#ffffffe6}
+.mx{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.mx th{font:700 13.5px Anuphan,sans-serif;color:var(--mute);text-align:start;padding:0 8px}
+.mx td{background:var(--panel);padding:8px 10px;vertical-align:top;line-height:1.4}
+.mx td:first-child{border-radius:10px 0 0 10px;border-inline-start:5px solid var(--lc);font-weight:600}
+.mx td:last-child{border-radius:0 10px 10px 0}
+.mx small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+.ok,.no{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px;color:#fff;white-space:nowrap}
+.ok{background:#1f9d4c}.no{background:#d0342c}
 .fe{fill:none;stroke-width:2.6;stroke-linecap:round}
 /* desktop: fit everything in one screen */
 @media(min-width:900px) and (min-height:620px){
@@ -341,7 +349,7 @@ const SC=[
 ['ทายาทโดยธรรม · มีคู่สมรส (ม.1635–1638)',['1620','1629','1457','1625','1635','1630','1633','1636','1637','1638'],'spouse'],
 ['ทายาทโดยพินัยกรรม',['1603','1646','1651','1652','1653','1673','1620','1481','1698','1642','1699'],'will'],
 ['ตายพร้อมกัน · สาบสูญ · ทารกในครรภ์',['62','17','15','1604','1639']],
-['บุตร 3 ประเภท · ไฟเขียว เหลือง แดง',['1546','1547','1627','1629','1598/28','1598/29'],'kids'],
+['บุตร · บุตรบุญธรรม · คู่สมรส · พ่อแม่ (ไฟเขียว เหลือง แดง)',['1546','1547','1627','1598/28','1598/29','1457','1629','1635','1630','1641'],'family'],
 ['ภิกษุกับมรดก',['1622','1623','1624','1754']],
 ['รับมรดกแทนที่: ได้หรือไม่ ได้เท่าไร',['1629','1639','1641','1642','1643','1644','1645','1640','1634'],'rep'],
 ['ทายาทเสียสิทธิ: กำจัด ตัด สละ',['1605','1606','1607','1608','1609','1611','1612','1613','1614','1615','1618','1619','1639'],'lose'],
@@ -507,11 +515,21 @@ FIG.calcL=()=>{const ch=C('h1'),re=C('h3'),bad=C('g2');
  ${sec(378,'④','สละ: ข สละมรดก และมีลูก ข1','ม.1615 ว.2 · ข1 รับได้ตามสิทธิของตน เท่าส่วนของ ข · การสละย้อนหลังถึงวันที่เจ้ามรดกตาย',[A,[1/3,['ข1 (สิทธิของตน)','400,000'],re],K])}
  ${sec(488,'⑤','สละ: ข สละมรดก และไม่มีผู้สืบสันดาน','ม.1618 · ส่วนของ ข ปันให้ทายาทอื่นต่อไป',[[.5,['ลูก ก','600,000'],ch],[.5,['ลูก ค','600,000'],ch]])}</svg>`,
  c:'สละบางส่วน สละมีเงื่อนไข และถอนการสละไม่ได้ (ม.1613) · สละสิทธิในมรดกของคนที่ยังมีชีวิตไม่ได้ (ม.1619) · ③ ผลที่ว่าลูกของผู้ถูกตัดแทนที่ไม่ได้ เป็นแนวตำรา · ② คิดตามตัวบท ม.1605 และ 1607 · ควรเทียบแนวคำสอนของอาจารย์'}};
-const SCF={lose:['calcL'],rep:['calcR'],spouse:['spouse','calc','calcMix'],nospouse:['nospouse','calc0'],will:['calcW','calcMix']};
-const FM={'1605':['calcL'],'1606':['calcL'],'1607':['calcL','calcR'],'1608':['calcL'],'1612':['calcL'],'1613':['calcL'],'1615':['calcL'],'1618':['calcL'],'1481':['calcMix'],'1620':['calcW','calcMix'],'1651':['calcW'],'1699':['calcW'],'1698':['calcW'],'1546':['kids'],'1547':['kids'],'1598/28':['kids'],'1598/29':['kids'],'1629':['classes','kids'],'1630':['nospouse','calc0','classes'],'1632':['nospouse'],'1641':['calcR','classes'],'1635':['spouse','calc'],'1625':['spouse','calc'],'1636':['spouse'],'1637':['spouse'],'1638':['spouse'],'1639':['calcR','classes'],'1634':['calcR','desc'],'1631':['desc'],'1633':['nospouse','calc0'],'1643':['desc'],'1644':['desc'],'1627':['kids','desc'],'1640':['desc']};
+FIG.who=()=>{const r=(lc,who,s1,s2,ref)=>`<tr style="--lc:${lc}"><td>${who}</td><td>${s1}</td><td>${s2}</td><td><small>${ref}</small></td></tr>`;
+ const ok=t=>`<span class="ok">✓ ได้</span><small>${t}</small>`,no=t=>`<span class="no">✗ ไม่ได้</span><small>${t}</small>`;
+ return {h:'ใครรับมรดกของใคร: มองทั้งสองทิศ',s:`<div class="sc"><table class="mx" style="min-width:560px"><thead><tr><th>ความสัมพันธ์</th><th>ลูก/ฝ่ายนี้ รับมรดกของอีกฝ่าย</th><th>อีกฝ่าย รับมรดกของลูก/ฝ่ายนี้</th><th>มาตรา</th></tr></thead><tbody>
+ ${r(LC.g,'บุตรชอบด้วยกฎหมาย ↔ บิดามารดา',ok('ลำดับ 1 ผู้สืบสันดาน'),ok('ลำดับ 2 · ถ้าผู้ตายมีลูก บิดามารดาได้ร่วมเท่าชั้นบุตร (ม.1630 ว.2)'),'ม.1546, 1547, 1629 (1)(2) · บิดามารดาไม่มีแทนที่ (ม.1641)')}
+ ${r(LC.y,'บุตรนอกกฎหมายที่บิดารับรอง ↔ บิดา',ok('ถือเป็นผู้สืบสันดาน'),no('บิดาไม่ใช่บิดาชอบด้วยกฎหมาย (แนวตำรา/ฎีกา)'),'ม.1627 · กับมารดา ได้ทั้งสองทิศ (ม.1546)')}
+ ${r(LC.r,'บุตรนอกกฎหมายที่บิดายังไม่รับรอง ↔ บิดา',no('ไม่เข้า ม.1547 และ 1627'),no('ไม่ใช่บิดาตามกฎหมาย'),'ม.1546, 1547, 1627 · กับมารดา ได้ทั้งสองทิศ')}
+ ${r(LC.b,'บุตรบุญธรรม ↔ ผู้รับบุญธรรม',ok('ฐานะเท่าบุตรชอบด้วยกฎหมาย'),no('การรับบุญธรรมไม่ให้สิทธิรับมรดกบุตรบุญธรรม'),'ม.1598/28, 1598/29, 1627')}
+ ${r(LC.b,'บุตรบุญธรรม ↔ บิดามารดาโดยกำเนิด',ok('ไม่สูญสิทธิในครอบครัวเดิม'),ok('ยังเป็นบิดามารดา ลำดับ 2'),'ม.1598/28 · ได้สองทาง (ครอบครัวเดิม + ผู้รับบุญธรรม)')}
+ ${r(PAL.h2[0],'คู่สมรส ↔ คู่สมรส',ok('ต้องจดทะเบียน และยังมีชีวิต'),ok('เช่นเดียวกัน'),'ม.1457, 1629 วรรคท้าย, 1635 · อยู่กินไม่จด = ไม่ได้')}
+ </tbody></table></div>`,c:'อ่านแต่ละแถวเป็น "ฝ่ายซ้าย ↔ ฝ่ายขวา" · ช่องกลางคือฝ่ายซ้ายรับมรดกของฝ่ายขวาได้ไหม ช่องถัดไปคือกลับทิศ · จุดที่มักพลาด: ทิศกลับของไฟเหลืองและบุตรบุญธรรมเป็น ✗'}};
+const SCF={family:['kids','who'],lose:['calcL'],rep:['calcR'],spouse:['spouse','calc','calcMix'],nospouse:['nospouse','calc0'],will:['calcW','calcMix']};
+const FM={'1605':['calcL'],'1606':['calcL'],'1607':['calcL','calcR'],'1608':['calcL'],'1612':['calcL'],'1613':['calcL'],'1615':['calcL'],'1618':['calcL'],'1481':['calcMix'],'1620':['calcW','calcMix'],'1651':['calcW'],'1699':['calcW'],'1698':['calcW'],'1546':['kids'],'1547':['kids'],'1598/28':['kids','who'],'1598/29':['kids','who'],'1629':['classes','who'],'1630':['nospouse','calc0','classes'],'1632':['nospouse'],'1641':['calcR','classes'],'1635':['spouse','calc'],'1625':['spouse','calc'],'1636':['spouse'],'1637':['spouse'],'1638':['spouse'],'1639':['calcR','classes'],'1634':['calcR','desc'],'1631':['desc'],'1633':['nospouse','calc0'],'1643':['desc'],'1644':['desc'],'1627':['kids','desc'],'1640':['desc']};
 const figs1=k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc0">${f.s}</div><figcaption>${f.c}</figcaption></figure>`};
 const figsSvg=k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`};
-const figs=n=>(FM[n]||[]).map(k=>k==='kids'||k==='nospouse'||k==='spouse'?figs1(k):(f=>`<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`)(FIG[k]())).join('');
+const figs=n=>(FM[n]||[]).map(k=>['kids','nospouse','spouse','who'].includes(k)?figs1(k):(f=>`<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`)(FIG[k]())).join('');
 const figsOld=n=>(FM[n]||[]).map(k=>{const f=FIG[k]();return `<figure class="fig"><h4>${f.h}</h4><div class="sc">${f.s}</div><figcaption>${f.c}</figcaption></figure>`}).join('');
 const id=n=>'m'+n.replace('/','-'),by=Object.fromEntries(D.map(d=>[d[0],d])),gi=Object.fromEntries(G.map((g,i)=>[g[0],i]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
