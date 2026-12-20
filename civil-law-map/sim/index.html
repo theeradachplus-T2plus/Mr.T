@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>จำลองแบ่งมรดก โดยนิติราม อุทัย รุ่น15</title>
+<meta name="claude:search" content="เครื่องจำลองการแบ่งมรดกตามกฎหมายแพ่ง บรรพ 6 ตั้งโจทย์ญาติและทรัพย์ แล้วแสดงว่าใครได้หรือไม่ได้เท่าไรเพราะมาตราใด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe8,#131312);--ink:light-dark(#17181a,#ece9e3);--mute:light-dark(#5f5b55,#a7a19a);
+--panel:light-dark(#ffffff,#1f1d1b);--rule:light-dark(#d9d3c9,#34302c);--soft:light-dark(#f7f4ee,#262321);--band:#14323a;--gold:#e0a33a;--bad:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1d7a45,#7fe0a5)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.55 Sarabun,"Noto Sans Thai",sans-serif}
+h1,h2,h3{font-family:Anuphan,"Noto Sans Thai",sans-serif;line-height:1.2;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--band);color:#f4f1ea;border-bottom:4px solid var(--gold)}
+.tb{max-width:1400px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.tb h1{font-size:clamp(20px,2.4vw,27px)}
+.tb p{margin:2px 0 0;font-size:14px;opacity:.85}
+.tb .grow{margin-inline-end:auto}
+.lnk{color:#14323a;background:var(--gold);border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.wrap{max-width:1400px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.wrap{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:start}.res{position:sticky;top:12px}}
+.card{background:var(--panel);border-radius:16px;box-shadow:0 0 0 1px var(--rule) inset;padding:14px 16px}
+.card+.card{margin-top:12px}
+.ch{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ch .d{width:12px;height:12px;border-radius:4px;flex:none;background:var(--c)}
+.ch h2{font-size:17px}.ch small{color:var(--mute);margin-inline-start:auto;font-size:13px;text-align:end}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.pre button,.add,.sm{border:1px solid var(--rule);background:var(--soft);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
+.pre button:hover,.add:hover{border-color:var(--gold)}
+.pre .rnd{background:var(--gold);color:#14323a;border-color:var(--gold);font-weight:700}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fl label{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--mute)}
+.fl label.w{grid-column:1/-1}
+input,select{min-height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--soft);padding:6px 10px;font-size:16px;color:var(--ink);width:100%}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.rows{display:flex;flex-direction:column;gap:8px}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) 92px 36px;gap:6px;align-items:end;padding:8px;border-radius:12px;background:var(--soft);border-left:4px solid var(--c)}
+.r.c1{grid-template-columns:minmax(0,1fr) 92px 36px}.r.c1 .nm{grid-column:1/-1;display:flex;gap:8px;align-items:center}.r.c1 .nm select{flex:1;font-weight:400;font-family:Sarabun,sans-serif}
+.r .nm{font:700 14px Anuphan,sans-serif;align-self:center;white-space:nowrap}
+.r label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}
+.r select,.r input{min-height:38px;font-size:15px;padding:4px 8px;background:var(--panel)}
+.x{min-height:38px;border:0;border-radius:10px;background:transparent;color:var(--bad);font-size:20px;cursor:pointer}
+.x:hover{background:light-dark(#fde8e6,#3a1d1b)}
+@media (max-width:560px){.r{grid-template-columns:minmax(0,1fr) 80px 36px}.r .nm{grid-column:1/-1}}
+.go{display:none}@media (max-width:999px){.go{display:block;position:fixed;right:14px;bottom:14px;z-index:5;background:var(--band);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:10px 16px;font:700 15px Anuphan,sans-serif;box-shadow:0 4px 14px #0004;text-decoration:none}}
+.add{margin-top:8px}
+.res h2{font-size:19px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.k{background:var(--soft);border-radius:12px;padding:8px 12px}
+.k small{display:block;color:var(--mute);font-size:12.5px}.k b{font:700 18px Anuphan,sans-serif}
+.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:6px 0 4px;background:var(--soft)}
+.bar div{background:var(--c);color:#fff;font:600 12.5px/1.15 Sarabun,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 3px;overflow:hidden;white-space:nowrap;border-right:2px solid var(--panel)}
+.cap{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:600 13px Anuphan,sans-serif;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--rule)}
+td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .who{display:flex;gap:8px;align-items:flex-start}
+td .who i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none;margin-top:6px}
+td small{display:block;color:var(--mute);font-size:13px}
+.ref{display:inline-block;background:light-dark(#efe7d6,#3a3226);color:light-dark(#6b4d12,#f1cf8e);border-radius:6px;padding:0 6px;font-size:12.5px;font-weight:600;margin:2px 3px 0 0}
+.tw{overflow-x:auto}
+.no td{color:var(--mute)}
+.no td:first-child b{color:var(--bad)}
+.monk{color:light-dark(#8a5a00,#f6c25b);font-size:13px}
+ol.st{margin:6px 0 0;padding-left:22px}
+ol.st li{margin:4px 0}
+.mask{position:relative}
+.mask.h .inner{filter:blur(9px);pointer-events:none;user-select:none}
+.mask .cover{display:none}
+.mask.h .cover{display:flex;position:absolute;inset:0;align-items:flex-start;justify-content:center;padding-top:40px}
+.cover button{background:var(--band);color:#fff;border:2px solid var(--gold);border-radius:12px;padding:10px 18px;font:700 16px Anuphan,sans-serif;cursor:pointer}
+.sw{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.sw input{width:auto;min-height:0}
+.warn{background:light-dark(#fff6e0,#2c2516);border-left:4px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:12px}
+.qz{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="tb">
+ <div class="grow"><h1>จำลองแบ่งมรดก: ใครได้ ใครไม่ได้ เพราะมาตราไหน</h1><p>ตั้งโจทย์เอง: ญาติแบบไหน กี่คน ทรัพย์เท่าไร · ส่วนเสริมของแผนที่ LAW3109 โดยนิติราม อุทัย รุ่น15</p></div>
+ <a class="lnk" href="https://claude.ai/artifact/CD3CLumxTsSu1rAY6aXppQ" target="_blank" rel="noopener">← แผนที่มาตรา</a>
+</div></header>
+<main class="wrap">
+<section aria-label="ตั้งโจทย์">
+ <div class="card">
+  <div class="ch" style="--c:var(--gold)"><span class="d"></span><h2>โจทย์สำเร็จรูป</h2><small>กดแล้วแก้ต่อได้</small></div>
+  <div class="pre" id="pre"></div>
+  <label class="sw" style="margin-top:10px"><input type="checkbox" id="hide"> โหมดฝึก: ซ่อนเฉลยไว้ก่อน ลองคิดเองแล้วค่อยกดดู</label>
+ </div>
+ <div class="card">
+  <div class="ch" style="--c:#7a5326"><span class="d"></span><h2>① ผู้ตายและทรัพย์</h2><small>หน่วย: บาท</small></div>
+  <div class="fl">
+   <label>ผู้ตาย (เจ้ามรดก) เป็น<select id="sex"><option value="m">ชาย</option><option value="f">หญิง</option></select></label>
+   <label>คู่สมรส<select id="sp"><option value="none">ไม่มี / ตายก่อน / หย่าแล้ว</option><option value="reg">จดทะเบียนสมรส ยังมีชีวิต</option><option value="unreg">อยู่กินกัน ไม่จดทะเบียน</option></select></label>
+   <label>สินส่วนตัวของผู้ตาย<input id="own" type="number" min="0" step="1000" inputmode="numeric"></label>
+   <label id="jl">สินสมรสทั้งก้อน<input id="joint" type="number" min="0" step="1000" inputmode="numeric"></label>
+   <label>หนี้ของกองมรดก<input id="debt" type="number" min="0" step="1000" inputmode="numeric"></label>
+   <label>พินัยกรรมยกเงินให้คนนอก<input id="leg" type="number" min="0" step="1000" inputmode="numeric"></label>
+  </div>
+  <p class="hint">สินสมรสจะแยกครึ่งหนึ่งให้คู่สมรสก่อน (ไม่ใช่มรดก) · เงินประกันชีวิตที่ระบุผู้รับประโยชน์ไม่ใช่มรดก ไม่ต้องใส่</p>
+ </div>
+ <div class="card"><div class="ch" style="--c:#2e7d4f"><span class="d"></span><h2>② ลำดับ 1 ผู้สืบสันดาน (ลูก)</h2><small>ช่องสุดท้าย = จำนวนลูกของคนนั้น (หลาน)</small></div><div class="rows" id="c1"></div><button class="add" data-add="c1">+ เพิ่มลูก</button></div>
+ <div class="card"><div class="ch" style="--c:#0f7f81"><span class="d"></span><h2>③ ลำดับ 2 บิดามารดาของผู้ตาย</h2></div>
+  <div class="fl"><label>บิดา<select id="fa"><option value="alive">มีชีวิต · ชอบด้วยกฎหมาย</option><option value="illeg">มีชีวิต · ไม่ชอบด้วยกฎหมาย</option><option value="dead">ตายแล้ว / ไม่มี</option></select></label>
+  <label>มารดา<select id="mo"><option value="alive">มีชีวิต</option><option value="dead">ตายแล้ว / ไม่มี</option></select></label></div></div>
+ <div class="card"><div class="ch" style="--c:#a86a12"><span class="d"></span><h2>④ ลำดับ 3 พี่น้องร่วมบิดามารดา</h2></div><div class="rows" id="c3"></div><button class="add" data-add="c3">+ เพิ่มพี่น้อง</button></div>
+ <div class="card"><div class="ch" style="--c:#8e4585"><span class="d"></span><h2>⑤ ลำดับ 4 พี่น้องร่วมบิดาหรือร่วมมารดา</h2></div><div class="rows" id="c4"></div><button class="add" data-add="c4">+ เพิ่มพี่น้องต่างบิดา/มารดา</button></div>
+ <div class="card"><div class="ch" style="--c:#1f6fa8"><span class="d"></span><h2>⑥ ลำดับ 5 ปู่ ย่า ตา ยาย</h2></div>
+  <div class="fl"><label class="w">จำนวนที่ยังมีชีวิต<select id="gp"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div><p class="hint">ลำดับ 5 ไม่มีการรับมรดกแทนที่ (ม.1641)</p></div>
+ <div class="card"><div class="ch" style="--c:#7a5326"><span class="d"></span><h2>⑦ ลำดับ 6 ลุง ป้า น้า อา</h2></div><div class="rows" id="c6"></div><button class="add" data-add="c6">+ เพิ่มลุง ป้า น้า อา</button></div>
+</section>
+<a class="go" href="#res">ดูผล ↓</a>
+<section class="res" id="res" aria-live="polite">
+ <div class="card mask" id="mask"><div class="inner" id="out"></div><div class="cover"><button id="reveal">ดูเฉลย</button></div></div>
+</section>
+</main>
+<script>
+const COL={sp:'#3d5a98',own:'#8d96a3',c1:'#2e7d4f',rep:'#5a46a8',pa:'#0f7f81',c3:'#a86a12',c4:'#8e4585',gp:'#1f6fa8',c6:'#7a5326',leg:'#b03a5b',st:'#55606e'};
+const ST={alive:'มีชีวิต',monk:'มีชีวิต · บวชเป็นพระ',pre:'ตายก่อนเจ้ามรดก',excl:'ถูกกำจัดมิให้รับมรดก',dis:'ถูกตัดโดยพินัยกรรม',ren:'สละมรดก'};
+const TY={leg:'บุตรชอบด้วยกฎหมาย',ack:'บุตรนอกสมรส บิดารับรองแล้ว',unack:'บุตรนอกสมรส บิดายังไม่รับรอง',adopt:'บุตรบุญธรรม (จดทะเบียน)',adoptN:'บุตรบุญธรรม (ไม่จดทะเบียน)'};
+const NM={c1:'ลูก',c3:'พี่น้อง',c4:'พี่น้องต่างบิดา/มารดา',c6:'ลุงป้าน้าอา'};
+const LV={c1:'ลำดับ 1',c3:'ลำดับ 3',c4:'ลำดับ 4',c6:'ลำดับ 6'};
+let S;
+const blank=()=>({sex:'m',sp:'none',own:0,joint:0,debt:0,leg:0,fa:'dead',mo:'dead',gp:0,c1:[],c3:[],c4:[],c6:[]});
+const P=(t='leg',s='alive',g=0)=>({t,s,g});
+const PRE=[
+ ['โจทย์ 7 ล้าน (PDF)',()=>({...blank(),sp:'reg',own:7e6,fa:'alive',mo:'alive',c1:[P('adopt'),P('leg'),P('ack','monk'),P('leg')]})],
+ ['ไม่มีคู่สมรส · หลานแทนที่',()=>({...blank(),own:1.2e6,c1:[P(),P('leg','pre',2),P()],c3:[P()]})],
+ ['คู่สมรส + พี่น้อง',()=>({...blank(),sp:'reg',own:1e6,joint:2e6,c3:[P(),P('leg','pre',2)],gp:2})],
+ ['คู่สมรส + พ่อแม่ (ไม่มีลูก)',()=>({...blank(),sp:'reg',own:6e5,joint:8e5,fa:'alive',mo:'alive',c3:[P(),P()]})],
+ ['กำจัด · ตัด · สละ',()=>({...blank(),own:1.2e6,c1:[P('leg','excl',1),P('leg','dis',1),P('leg','ren',2),P()]})],
+ ['ลูก 3 ประเภท',()=>({...blank(),own:9e5,c1:[P('leg'),P('ack'),P('unack'),P('adopt'),P('adoptN')],fa:'illeg',mo:'alive'})],
+ ['อยู่กินไม่จด + หนี้',()=>({...blank(),sp:'unreg',own:3e5,joint:1e6,debt:5e5,c4:[P(),P('leg','pre',1)]})],
+ ['ไม่มีญาติเลย',()=>({...blank(),own:5e5,debt:1e5,leg:1e5})]
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=(n,d)=>{const g=gcd(n,d);return [n/g,d/g]};
+const frs=([n,d])=>d===1?(n===1?'ทั้งหมด':n+''):`${n}/${d}`;
+const mul=(a,b)=>fr(a[0]*b[0],a[1]*b[1]);
+const R=(r)=>r.split(' ').map(x=>`<span class="ref">${x.replace(/_/g,' ')}</span>`).join('');
+
+function rowHTML(k,p,i){
+ const opt=(o,v)=>Object.entries(o).map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('');
+ return `<div class="r ${k==='c1'?'c1':''}" style="--c:${COL[k]}"><span class="nm">${NM[k]} ${i+1}${k==='c1'?`<select aria-label="ประเภทของลูก ${i+1}" data-k="${k}" data-i="${i}" data-f="t">${opt(TY,p.t)}</select>`:''}</span>
+ <label>สถานะ<select data-k="${k}" data-i="${i}" data-f="s">${opt(ST,p.s)}</select></label>
+ <label>มีลูก (คน)<input type="number" min="0" max="9" value="${p.g}" data-k="${k}" data-i="${i}" data-f="g"></label>
+ <button class="x" data-del="${k}" data-i="${i}" aria-label="ลบ ${NM[k]} ${i+1}">×</button></div>`;
+}
+function paint(){
+ for(const k of ['c1','c3','c4','c6'])$(k).innerHTML=S[k].map((p,i)=>rowHTML(k,p,i)).join('')||`<p class="hint" style="margin:0">ไม่มี</p>`;
+ for(const k of ['sex','sp','own','joint','debt','leg','fa','mo','gp'])$(k).value=S[k];
+ jl();
+ run();
+}
+function jl(){const v=$('sp').value;$('jl').style.display=v==='none'?'none':'';$('jl').firstChild.textContent=v==='reg'?'สินสมรสทั้งก้อน':'ทรัพย์ทำมาหาได้ร่วมกัน';}
+function sync(){jl();
+ S.sex=$('sex').value;S.sp=$('sp').value;if(S.sp==='none')S.joint=0;S.fa=$('fa').value;S.mo=$('mo').value;S.gp=+$('gp').value;
+ for(const k of ['own','joint','debt','leg'])S[k]=Math.max(0,+$(k).value||0);
+}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.k){const p=S[t.dataset.k][+t.dataset.i];p[t.dataset.f]=t.dataset.f==='g'?Math.max(0,Math.min(9,+t.value||0)):t.value}else sync();run()});
+document.addEventListener('change',e=>{if(e.target.dataset.k||e.target.tagName==='SELECT')run()});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.add){S[t.dataset.add].push(P());paint()}
+ if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);paint()}});
+$('hide').onchange=()=>$('mask').classList.toggle('h',$('hide').checked);
+$('reveal').onclick=()=>$('mask').classList.remove('h');
+
+/* ---------- กลไกคำนวณ ---------- */
+function line(k,p,i,outs){
+ const nm=`${NM[k]} ${i+1}`,kid=j=>`ลูกของ${nm} คนที่ ${j+1}`;
+ const kids=(why,ref)=>{if(p.g)outs.push({n:`ลูกของ${nm} (${p.g} คน)`,why,ref})};
+ if(p.s==='alive'||p.s==='monk'){
+  kids(k==='c1'?'พ่อหรือแม่ของตนยังมีสิทธิ ชั้นใกล้ตัดชั้นไกล':'ไม่ใช่ทายาทโดยตรง รับได้เฉพาะโดยแทนที่ และผู้ถูกแทนที่ยังมีชีวิต',k==='c1'?'ม.1631':'ม.1629 ม.1639');
+  return [{n:nm,k,monk:p.s==='monk'}];
+ }
+ if(p.s==='pre'||p.s==='excl'){
+  const r=p.s==='excl'?'ม.1607 ม.1639':'ม.1639';
+  if(p.s==='excl')outs.push({n:nm,why:'ถูกกำจัด เป็นการเฉพาะตัว'+(p.g?' ลูกของเขารับแทนที่':''),ref:'ม.1605 ม.1607'});
+  if(!p.g){if(p.s==='pre')outs.push({n:nm,why:'ตายก่อนเจ้ามรดกและไม่มีผู้สืบสันดานรับแทนที่ ส่วนนี้จึงไม่มี',ref:'ม.1639'});return null}
+  return Array.from({length:p.g},(_,j)=>({n:kid(j),k:'rep',why:'รับมรดกแทนที่ แบ่งเฉพาะส่วนของสาย',ref:r+' ม.1634'}));
+ }
+ if(p.s==='dis'){
+  outs.push({n:nm,why:'เจ้ามรดกตัดมิให้รับมรดกโดยชัดแจ้ง',ref:'ม.1608'});
+  kids('ไม่รับแทนที่ เพราะ ม.1639 ให้แทนที่เฉพาะกรณีตายหรือถูกกำจัด (แนวตำรา)','ม.1639');return null;
+ }
+ if(p.s==='ren'){
+  outs.push({n:nm,why:'สละมรดก มีผลย้อนถึงวันเจ้ามรดกตาย'+(p.g?'':' และไม่มีผู้สืบสันดาน ส่วนนี้ปันให้ทายาทอื่น'),ref:p.g?'ม.1612 ม.1615':'ม.1615 ม.1618'});
+  if(!p.g)return null;
+  return Array.from({length:p.g},(_,j)=>({n:kid(j),k:'rep',why:'รับตามสิทธิของตนเท่าส่วนของผู้สละ (ไม่ใช่แทนที่)',ref:'ม.1615_ว.2'}));
+ }
+}
+function calc(S){
+ const steps=[],rec=[],outs=[];
+ const reg=S.sp==='reg',unreg=S.sp==='unreg';
+ let spOwn=0,estate=S.own;
+ if((reg||unreg)&&S.joint){spOwn=S.joint/2;estate+=spOwn;
+  steps.push(reg?`แยกสินสมรส ${fmt(S.joint)} เป็นของคู่สมรสครึ่งหนึ่ง ${fmt(spOwn)} (ไม่ใช่มรดก) อีกครึ่งเข้ากองมรดก ${R('ม.1625(1) ม.1533')}`
+   :`ทรัพย์ทำมาหาได้ร่วมกัน ${fmt(S.joint)} ถือเป็นกรรมสิทธิ์รวม คู่อยู่กินได้ครึ่งหนึ่ง ${fmt(spOwn)} ในฐานะเจ้าของรวม ไม่ใช่ทายาท ${R('ม.1357 แนวฎีกา')}`);}
+ steps.push(`กองมรดกก่อนหักหนี้ = สินส่วนตัว ${fmt(S.own)}${spOwn?` + ${fmt(spOwn)}`:''} = <b>${fmt(estate)}</b> ${R('ม.1600')}`);
+ let net=Math.max(0,estate-S.debt);
+ if(S.debt)steps.push(`ชำระหนี้ ${fmt(Math.min(S.debt,estate))} ก่อนแบ่ง เหลือ <b>${fmt(net)}</b>${S.debt>estate?` · หนี้ที่เกิน ${fmt(S.debt-estate)} ทายาทไม่ต้องรับผิด`:''} ${R('ม.1601 ม.1734 ม.1739')}`);
+ const L=Math.min(S.leg,net);let rest=net-L;
+ if(L){rec.push({n:'ผู้รับพินัยกรรม (คนนอก)',k:'leg',amt:L,why:'ได้ตามพินัยกรรม (ลักษณะเฉพาะ) ส่วนที่เหลือจึงแบ่งโดยธรรม',ref:'ม.1620_ว.2 ม.1651(2)'});
+  steps.push(`พินัยกรรมยกให้คนนอก ${fmt(L)} ส่วนที่ไม่ได้จำหน่าย <b>${fmt(rest)}</b> แบ่งให้ทายาทโดยธรรม ${R('ม.1620_ว.2')}`);}
+ if(unreg)outs.push({n:'คู่อยู่กินไม่จดทะเบียน',why:'ไม่ใช่คู่สมรสตามกฎหมาย จึงไม่เป็นทายาทโดยธรรม',ref:'ม.1457 ม.1629_วรรคท้าย'});
+ // ลำดับ 1
+ const L1=[];
+ S.c1.forEach((p,i)=>{const nm=`ลูก ${i+1}`;let ok=true,why;
+  if(p.t==='unack'&&S.sex==='m'){ok=false;why='บิดายังไม่รับรอง ไม่ใช่ผู้สืบสันดานของบิดา (เว้นแต่ภายหลังสมรส จดทะเบียน หรือศาลพิพากษา)';outs.push({n:nm,why,ref:'ม.1547 ม.1627'})}
+  if(p.t==='adoptN'){ok=false;why='ไม่จดทะเบียน การรับบุตรบุญธรรมไม่สมบูรณ์';outs.push({n:nm,why,ref:'ม.1598/27'})}
+  if(!ok){if(p.g)outs.push({n:`ลูกของ${nm} (${p.g} คน)`,why:'ไม่มีสิทธิผ่านคนที่ไม่ใช่ทายาท',ref:'ม.1639'});return}
+  const t=line('c1',p,i,outs);if(t){t.forEach(x=>{if(x.k==='c1'&&p.t!=='leg')x.n+=` (${{ack:'บิดารับรอง',unack:'นอกสมรส',adopt:'บุตรบุญธรรม'}[p.t]})`;if(!x.why){x.why=(p.t==='adopt'?'บุตรบุญธรรมเป็นผู้สืบสันดานเหมือนบุตรชอบด้วยกฎหมาย':p.t==='leg'?'ผู้สืบสันดาน':(S.sex==='f'?'เป็นบุตรชอบด้วยกฎหมายของมารดาเสมอ':'บุตรที่บิดารับรองถือเป็นผู้สืบสันดาน'));x.ref=(p.t==='adopt'?'ม.1627 ม.1598/28':p.t==='leg'?'ม.1629(1)':(S.sex==='f'?'ม.1546':'ม.1627'))+' ม.1633'}});L1.push(t)}});
+ const par=[];
+ if(S.fa==='alive')par.push({n:'บิดา',k:'pa'});else if(S.fa==='illeg')outs.push({n:'บิดา',why:'ไม่ใช่บิดาชอบด้วยกฎหมายของผู้ตาย จึงไม่ใช่ทายาทลำดับ 2 (แนวตำรา)',ref:'ม.1629(2) ม.1547'});
+ if(S.mo==='alive')par.push({n:'มารดา',k:'pa'});
+ const mk=k=>{const a=[];S[k].forEach((p,i)=>{const t=line(k,p,i,outs);if(t){t.forEach(x=>{if(!x.why){x.why=`${LV[k]}`;x.ref=`ม.1629(${k[1]}) ม.1633`}});a.push(t)}});return a};
+ const L3=mk('c3'),L4=mk('c4'),L6=mk('c6');
+ const gp=Array.from({length:S.gp},(_,j)=>({n:`ปู่ย่าตายาย คนที่ ${j+1}`,k:'gp',why:'ลำดับ 5 แบ่งเท่ากัน',ref:'ม.1629(5) ม.1633'}));
+ const give=(x,f)=>rec.push({...x,f,amt:rest*f[0]/f[1]});
+ const spouse=f=>{const r={1:'ม.1635(1)',2:'ม.1635(2)',3:'ม.1635(3)',4:'ม.1635(4)'};give({n:'คู่สมรส',k:'sp',why:f.w,ref:r[f.r]},f.f)};
+ const lines=(Ls,share,extraWhy)=>{const per=fr(share[0],share[1]*Ls.length);Ls.forEach(t=>{const pt=fr(per[0],per[1]*t.length);t.forEach(x=>give({...x,why:x.why+(extraWhy||'')},pt))})};
+ const cut=(from,label)=>{const g=[['ลำดับ 2 บิดามารดา',par.length],['ลำดับ 3 พี่น้องร่วมบิดามารดา',L3.length],['ลำดับ 4 พี่น้องร่วมบิดาหรือมารดา',L4.length],['ลำดับ 5 ปู่ย่าตายาย',gp.length],['ลำดับ 6 ลุงป้าน้าอา',L6.length]];
+  g.forEach(([n,c],i)=>{if(i+2>from&&c)outs.push({n,why:`มีทายาท${label}อยู่ ลำดับก่อนตัดลำดับหลัง`,ref:'ม.1630_ว.1'})})};
+ let who='';
+ if(L1.length){
+  const u=L1.length+par.length+(reg?1:0);
+  who=`ลำดับ 1 มี ${L1.length} สาย${par.length?` + บิดามารดา ${par.length} คน`:''}${reg?' + คู่สมรส':''} → นับ ${u} ส่วนเท่ากัน`;
+  lines(L1,[L1.length,u]);
+  par.forEach(x=>give({...x,why:'มีผู้สืบสันดาน บิดามารดาได้เสมือนทายาทชั้นบุตร (นับคนละส่วนตามแนวตำรา)',ref:'ม.1630_ว.2'},fr(1,u)));
+  if(reg)spouse({f:fr(1,u),r:1,w:'มีผู้สืบสันดาน คู่สมรสได้เสมือนทายาทชั้นบุตร'});
+  cut(3,'ลำดับ 1');
+ } else if(par.length){
+  who=`ไม่มีลำดับ 1 · มีบิดามารดา ${par.length} คน${reg?' + คู่สมรสได้กึ่งหนึ่ง':''}`;
+  const sh=reg?[1,2]:[1,1];par.forEach(x=>give({...x,why:'ลำดับ 2'+(par.length===1?' เหลือคนเดียวได้ทั้งส่วน ไม่มีแทนที่':' แบ่งเท่ากัน'),ref:par.length===1?'ม.1629(2) ม.1641':'ม.1629(2) ม.1633'},fr(sh[0],sh[1]*par.length)));
+  if(reg)spouse({f:[1,2],r:2,w:'ไม่มีลำดับ 1 แต่มีลำดับ 2 คู่สมรสได้กึ่งหนึ่ง'});
+  cut(3,'ลำดับ 2');
+ } else if(L3.length){
+  who=`มีลำดับ 3 พี่น้องร่วมบิดามารดา ${L3.length} สาย${reg?' + คู่สมรสได้กึ่งหนึ่ง':''}`;
+  lines(L3,reg?[1,2]:[1,1]);if(reg)spouse({f:[1,2],r:2,w:'มีลำดับ 3 คู่สมรสได้กึ่งหนึ่ง'});cut(4,'ลำดับ 3');
+ } else if(L4.length){
+  who=`มีลำดับ 4 ${L4.length} สาย${reg?' + คู่สมรสได้สองในสาม':''}`;
+  lines(L4,reg?[1,3]:[1,1]);if(reg)spouse({f:[2,3],r:3,w:'มีลำดับ 4 คู่สมรสได้สองในสาม'});cut(5,'ลำดับ 4');
+ } else if(gp.length){
+  who=`มีลำดับ 5 ปู่ย่าตายาย ${gp.length} คน${reg?' + คู่สมรสได้สองในสาม':''}`;
+  gp.forEach(x=>give(x,fr(reg?1:1,(reg?3:1)*gp.length)));if(reg)spouse({f:[2,3],r:3,w:'มีลำดับ 5 คู่สมรสได้สองในสาม'});cut(6,'ลำดับ 5');
+ } else if(L6.length){
+  who=`มีลำดับ 6 ${L6.length} สาย${reg?' + คู่สมรสได้สองในสาม':''}`;
+  lines(L6,reg?[1,3]:[1,1]);if(reg)spouse({f:[2,3],r:3,w:'มีลำดับ 6 คู่สมรสได้สองในสาม'});
+ } else if(reg){who='ไม่มีญาติทั้ง 6 ลำดับ คู่สมรสได้ทั้งหมด';spouse({f:[1,1],r:4,w:'ไม่มีทายาทตาม ม.1629 เลย'});}
+ else if(rest>0){who='ไม่มีทายาทโดยธรรมเลย';rec.push({n:'แผ่นดิน',k:'st',amt:rest,f:[1,1],why:'ไม่มีทายาทโดยธรรมและผู้รับพินัยกรรมสำหรับส่วนนี้',ref:'ม.1753'});}
+ if(who)steps.push(`หาทายาทที่มีสิทธิ: ${who} ${R('ม.1629 ม.1630 ม.1633 ม.1635')}`);
+ return {steps,rec,outs,spOwn,estate,net,rest,reg,unreg};
+}
+function run(){
+ const o=calc(S);
+ const spTot=o.rec.filter(r=>r.k==='sp').reduce((a,r)=>a+r.amt,0)+(o.reg||o.unreg?o.spOwn:0);
+ const bar=o.rec.filter(r=>r.amt>0).map(r=>`<div style="--c:${COL[r.k]};flex:${r.amt}" title="${r.n} ${fmt(r.amt)}">${o.rec.length>8?'':r.n}</div>`).join('');
+ const monk=o.rec.some(r=>r.monk);
+ $('out').innerHTML=`<h2>ผลการแบ่ง</h2>
+ <div class="sum"><div class="k"><small>กองมรดกสุทธิ (หลังหักหนี้)</small><b>${fmt(o.net)}</b></div>
+ <div class="k"><small>แบ่งโดยธรรม</small><b>${fmt(o.rest)}</b></div>
+ ${o.reg||o.unreg?`<div class="k"><small>${o.reg?'คู่สมรสได้รวม (สินสมรส + มรดก)':'คู่อยู่กินได้ (ส่วนกรรมสิทธิ์รวม)'}</small><b>${fmt(spTot)}</b></div>`:''}</div>
+ ${o.spOwn?`<div class="cap">ส่วนของคู่${o.reg?'สมรส':'อยู่กิน'}เอง ${fmt(o.spOwn)} แยกไว้ก่อน ไม่อยู่ในแถบนี้</div>`:''}
+ ${o.net>0?`<div class="bar" role="img" aria-label="สัดส่วนกองมรดกสุทธิ">${bar}</div><div class="cap">แถบ = กองมรดกสุทธิ ${fmt(o.net)} บาท</div>`:'<p class="cap">ไม่มีทรัพย์เหลือให้แบ่ง</p>'}
+ <h3 style="margin:14px 0 4px;font-size:16px;color:var(--ok)">✓ ได้รับ</h3>
+ <div class="tw"><table><thead><tr><th>ผู้รับ</th><th style="text-align:right">สัดส่วน</th><th style="text-align:right">บาท</th></tr></thead><tbody>
+ ${o.rec.map(r=>`<tr><td><div class="who" style="--c:${COL[r.k]}"><i></i><div><b>${r.n}</b><small>${r.why}</small>${R(r.ref)}${r.monk?`<div class="monk">⚠ เป็นพระ: ส่วนนี้เป็นของเขาตามฐานะทายาท แต่เรียกร้องไม่ได้ขณะยังเป็นพระ ต้องสึกแล้วเรียกร้องภายในอายุความ ม.1754 · ไม่ตกแก่คนอื่นโดยอัตโนมัติ (ม.1622)</div>`:''}</div></div></td>
+ <td class="n">${r.f?frs(r.f)+(r.k!=='leg'&&r.k!=='st'&&o.rest!==o.net?'<small>ของส่วนแบ่งโดยธรรม</small>':''):'—'}</td><td class="n"><b>${fmt(r.amt)}</b></td></tr>`).join('')||'<tr><td colspan="3" class="cap">ไม่มี</td></tr>'}
+ </tbody></table></div>
+ ${o.outs.length?`<h3 style="margin:16px 0 4px;font-size:16px;color:var(--bad)">✗ ไม่ได้ (หรือไม่ได้ในฐานะนี้)</h3>
+ <div class="tw"><table class="no"><tbody>${o.outs.map(x=>`<tr><td><b>${x.n}</b><small>${x.why}</small>${R(x.ref)}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <h3 style="margin:16px 0 2px;font-size:16px">ขั้นตอนคิด</h3><ol class="st">${o.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+ <div class="warn"><b>ขอบเขต:</b> คิดแบบทายาทโดยธรรม + พินัยกรรมยกเงินให้คนนอกหนึ่งรายการ · แทนที่ลงไปชั้นเดียว (ตัวบทให้แทนที่ต่อจนหมดสาย ม.1639) · บิดามารดานับคนละส่วนเมื่อมีลูก และผลของการถูกตัดต่อลูกของผู้ถูกตัด เป็นแนวตำรา ควรเทียบคำสอนของอาจารย์ · ไม่ใช่คำปรึกษากฎหมายสำหรับคดีจริง</div>`;
+ if($('hide').checked)$('mask').classList.add('h');
+}
+function rnd(){
+ const r=n=>Math.floor(Math.random()*n),pick=a=>a[r(a.length)];
+ const s=blank();s.sex=pick(['m','f']);s.sp=pick(['reg','reg','none','unreg']);s.own=(r(10)+1)*1e5*3;if(s.sp!=='none')s.joint=r(3)*6e5;
+ if(r(4)===0)s.debt=r(5)*1e5;
+ const st=()=>pick(['alive','alive','alive','pre','pre','excl','dis','ren','monk']);
+ const tier=r(5);
+ if(tier<3){const n=r(3)+1;for(let i=0;i<n;i++)s.c1.push(P(pick(['leg','leg','ack','unack','adopt','adoptN']),st(),r(3)))}
+ s.fa=pick(['alive','dead','dead','illeg']);s.mo=pick(['alive','dead']);
+ for(let i=0;i<r(3);i++)s.c3.push(P('leg',pick(['alive','alive','pre']),r(3)));
+ if(r(2))for(let i=0;i<r(2)+1;i++)s.c4.push(P('leg',pick(['alive','pre']),r(2)));
+ s.gp=r(3);if(r(2))s.c6.push(P('leg','alive',0));
+ return s;
+}
+$('pre').innerHTML=`<button class="rnd" data-p="r">🎲 สุ่มโจทย์</button>`+PRE.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('')+`<button data-p="c">ล้างทั้งหมด</button>`;
+$('pre').onclick=e=>{const v=e.target.dataset.p;if(v==null)return;S=v==='r'?rnd():v==='c'?blank():PRE[+v][1]();paint();if($('hide').checked)$('mask').classList.add('h');};
+S=PRE[0][1]();paint();
+</script>
+</body>
+</html>
